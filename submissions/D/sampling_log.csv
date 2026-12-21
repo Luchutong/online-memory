@@ -1,1 +1,25 @@
 log_id,person_id,platform,query_keyword,sort_mode,time_window,captured_date,screened_count,included_count,collector,notes
+D_bilibili_001,coco_lee,bilibili,李玟|AI复活李玟|李玟录音|李玟 想你的365天|李玟 纪念,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,400,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_002,coco_lee,weibo,李玟|coco lee|ai复活李玟,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,228,48,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_003,coco_lee,douyin,李玟|AI复活李玟|李玟好声音录音,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_004,barbie_hsu,bilibili,徐熙媛 大S|大S 流星花园 杉菜|大S 悼念 怀念|大S 汪小菲 争议,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,286,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_005,barbie_hsu,weibo,大s|徐熙媛,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,113,48,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_006,barbie_hsu,douyin,大S徐熙媛|流星花园杉菜|怀念大S,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_007,qiao_renliang,bilibili,乔任梁|AI复活乔任梁|乔任梁 悼念 纪念,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,200,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_008,qiao_renliang,weibo,乔任梁,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,66,40,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_009,qiao_renliang,douyin,乔任梁|AI复活乔任梁|乔任梁父亲回应AI复活,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_010,godfrey_gao,bilibili,高以翔,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,159,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_011,godfrey_gao,weibo,高以翔,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,17,14,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_012,godfrey_gao,douyin,高以翔|AI复活高以翔|高以翔家人反对AI复活,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_013,yao_beina,bilibili,姚贝娜|姚贝娜 红颜劫,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,80,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_014,yao_beina,weibo,姚贝娜,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,10,5,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_015,yao_beina,douyin,姚贝娜|姚贝娜红颜劫|姚贝娜鱼,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_016,alien_huang,bilibili,黄鸿升|黄鸿升 地球上最浪漫的一首歌|小鬼 黄鸿升 纪念,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,330,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_017,alien_huang,weibo,黄鸿升|小鬼黄鸿升,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,3,2,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_018,alien_huang,douyin,黄鸿升|小鬼黄鸿升|地球上最浪漫的一首歌,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_019,khalil_fong,bilibili,方大同,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,123,40,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_020,khalil_fong,weibo,方大同,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,59,48,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_021,khalil_fong,douyin,方大同|方大同去世|方大同特别的人,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
+D_bilibili_022,mocha_official,bilibili,墨茶|墨茶Official|B站纪念账号 墨茶|数字墓碑 纪念账号,最多播放+最多弹幕+最新发布+关联推荐,不限,2026-12-21,179,33,D,B站公开API实采(search/view/related);严格标题归属过滤后分层抽样;screened为接口实际返回累计条数
+D_weibo_023,mocha_official,weibo,墨茶|纪念账号,历史热搜归档全量扫描(逝世前后分层),2020-2026,2026-12-21,10,7,D,仅纳入weibo-trending-hot-search真实上榜话题;screened为归档实际命中行次;未登录态互动指标留空
+D_douyin_024,mocha_official,douyin,墨茶Official|B站纪念账号|数字墓碑,待人工登录核验队列,不限,2026-12-21,15,15,D,"抖音未登录态触发JS反爬验证,严守不绕过原则;15条线索均标review不进accepted分析表,待登录核验后更新"
