@@ -1,0 +1,10 @@
+platform,person_id,url_a,url_b,similarity,title_a,title_b
+bilibili,jin_yong,https://www.bilibili.com/video/BV1UkrVBxEDD,https://www.bilibili.com/video/BV1K84y1x7Yo,0.867,【哈师大】金庸小说再读（全41讲）刘斌,【哈师大】金庸小说再读 刘斌（全41讲）
+douyin,deng_jiaxian,https://www.douyin.com/video/7572572904093682980,https://www.douyin.com/video/7708746890602450195,1.0,隐姓埋名28年，两弹之父-邓稼先 #邓稼先 #两弹元勋 #国士无双 #国之脊梁 #科普,隐姓埋名28年，两弹之父-邓稼先 #邓稼先 #两弹元勋 #国士无双 #国之脊梁
+douyin,jin_yong,https://www.douyin.com/video/7640011540304858431,https://www.douyin.com/video/7640751963902053668,0.889,今天带你一口气读懂金庸的《倚天屠龙记》 时长14分钟 请大家先收藏再观看#金庸 #倚天屠龙记 #读书 #文学解读 #抖音精选,今天带你一口气读懂金庸的《天龙八部》 时长16分钟 请大家先收藏再观看#金庸 #天龙八部 #读书 #文学解读 #抖音精选
+douyin,ref038,https://www.douyin.com/video/7320395525977689381,https://www.douyin.com/video/7312445759750753590,1.0,左耳听风 传奇程序员练级攻略,#程序员 #陈皓 #左耳朵耗子 左耳听风 传奇程序员练级攻略
+douyin,ref038,https://www.douyin.com/video/7320395525977689381,https://www.douyin.com/video/7310888786236427532,0.963,左耳听风 传奇程序员练级攻略,左耳听风，传奇程序员的练级攻略！
+douyin,ref038,https://www.douyin.com/video/7312445759750753590,https://www.douyin.com/video/7310888786236427532,0.963,#程序员 #陈皓 #左耳朵耗子 左耳听风 传奇程序员练级攻略,左耳听风，传奇程序员的练级攻略！
+weibo,li_yong,https://m.weibo.cn/detail/4828487317192734,https://m.weibo.cn/detail/5357771038916809,0.8,观众纪念李咏离世四周年,纪念李咏离世八周年
+weibo,qiong_yao,https://m.weibo.cn/detail/5372296664451555,https://m.weibo.cn/detail/5372493047008965,0.818,琼瑶逝世两周年相关纪念,琼瑶逝世两周年个人纪念
+weibo,stephen_hawking,https://m.weibo.cn/detail/5276837661124920,https://m.weibo.cn/detail/4879119630731353,0.824,霍金逝世八年纪念,霍金逝世五周年纪念
