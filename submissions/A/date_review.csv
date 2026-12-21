@@ -1,1 +1,8 @@
 person_id,proposed_date,source_url_1,source_url_2,decision,notes
+ref001,2023-01-09,https://zh.wikipedia.org/wiki/%E7%AB%A0%E6%AD%A6,https://www.wikidata.org/wiki/Q8011668,reject,"误匹配:中文维基「章武」为三国蜀汉刘备年号(221-223),Wikidata Q8011668 描述为 era name of Shu Han,无 P570 逝世日期;与 2023-01-09 无关,建议从 baseline 剔除或重查正确条目"
+ref009,2023-02-25,https://zh.wikipedia.org/wiki/%E7%8E%8B%E7%8E%89%E6%96%87,https://www.wikidata.org/wiki/Q97325395,2023-02-26,"分歧1天:Wikidata P570=2023-02-26 单一值,与 proposed 2023-02-25 不一致,以 Wikidata 为准并标注待复核"
+ref020,2023-03-01,https://zh.wikipedia.org/wiki/%E6%9C%B1%E6%96%AF%E7%89%B9%C2%B7%E6%96%B9%E4%B8%B9,https://www.wikidata.org/wiki/Q192749,2023-03-01,"双值(2023-02-28 / 2023-03-01):Wikidata P570 同时存在两值,保留 proposed 2023-03-01,02-28 记为夏令时/时区差异候选项"
+ref024,2023-03-25,https://zh.wikipedia.org/wiki/%E6%9D%B0%E5%8F%AF%E5%B8%83%C2%B7%E7%AB%8B%E5%A4%AB,https://www.wikidata.org/wiki/Q957439,2023-03-25,"双值(2023-03-25 / 2023-03-26):Wikidata P570 两值并存,保留 proposed 2023-03-25,次日记为时区差异候选项"
+ref031,2023-04-30,https://zh.wikipedia.org/wiki/%E6%9E%97%E5%AE%8F,https://www.wikidata.org/wiki/Special:Search?search=%E6%9E%97%E5%AE%8F+2023,review,"无 QID 且 Wikidata 无对应 P570;维基条目存在同名消歧义风险,无法双来源确认,保留 review 待补权威来源"
+ref039,2023-05-31,https://zh.wikipedia.org/wiki/%E9%98%BF%E7%B1%B3%E5%A4%AA%C2%B7%E6%84%9B%E8%8C%B2%E5%AE%89%E5%B0%BC,https://www.wikidata.org/wiki/Q213652,2023-05-31,"双值(2023-05-31 / 2023-03-31):Wikidata Q213652 中文标签为「艾米特依·埃泽奥尼」,P570 两值并存,保留 2023-05-31,03-31 疑为误录"
+ref040,2023-05-05,https://zh.wikipedia.org/wiki/%E8%8F%B2%E5%88%A9%E6%99%AE%C2%B7%E7%B4%A2%E8%8E%B1%E5%B0%94%E6%96%AF,https://www.wikidata.org/wiki/Q324944,2023-05-05,"三值(2023-03-05 / 2023-05-05 / 2023-05-06):Wikidata P570 三值并存,保留 proposed 2023-05-05,05-06 记为时区差异,03-05 疑为月份误录"
