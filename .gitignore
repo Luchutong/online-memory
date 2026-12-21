@@ -1,0 +1,9 @@
+data/raw/
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.part
+*.log
+.DS_Store
+scratch/
