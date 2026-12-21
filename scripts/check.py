@@ -4,6 +4,7 @@ import sys
 from collections import Counter
 from datetime import date
 from urllib.parse import urlsplit
+from queues import owner as queue_owner
 from common import DATA, END, FIELDS, ROOT, people, read, writer
 
 def require(ok,message):
@@ -73,7 +74,11 @@ def run(merge=False):
                 coverage[row["platform"],row["date"]]+=1
             if key in manual:
                 require(row["status"]=="review","只能覆盖自动待复核记录")
-                row=manual.pop(key)
+                replacement=manual.pop(key)
+                if row["kind"]=="trend":
+                    require(replacement["collector"]==queue_owner(row),"候选不在该成员的队列")
+                    require(all(row[k]==replacement[k] for k in ("source_url","title","date_basis")),"不要改动榜单来源和原始标题")
+                row=replacement
             emit(row)
     for key,row in manual.items():
         require(row["kind"]!="trend","复核候选应沿用原主键")

@@ -28,3 +28,25 @@ python3 -m unittest discover -s tests
 ```
 
 合并结果在 scratch/accepted.csv，只保留通过的行。提交前清除任何凭证、私信、联系方式和普通用户身份信息。
+
+| 成员 | 本轮任务 | 只读候选 | 提交文件 |
+|---|---|---:|---|
+| A | [人物与日期核实、参照组知乎](docs/tasks/A.md) | [466](submissions/A/queue.csv) | [A](submissions/A/records.csv) |
+| B | [科比与二创](docs/tasks/B.md) | [204](submissions/B/queue.csv) | [B](submissions/B/records.csv) |
+| C | [张雪峰与旧作复用](docs/tasks/C.md) | [386](submissions/C/queue.csv) | [C](submissions/C/records.csv) |
+| D | [微博参照组与合并检查](docs/tasks/D.md) | [987](submissions/D/queue.csv) | [D](submissions/D/records.csv) |
+
+## 可选复采
+
+安装 `python3 -m pip install -r requirements.txt`。仓库已包含清洗结果和初始名单，复采会访问上游，建议在独立分支保存更新。遇到限流按源站要求暂停。请勿绕过访问限制。
+
+```bash
+bash scripts/download_trends.sh
+python3 scripts/pages.py --channels
+python3 scripts/channels.py
+python3 scripts/build.py
+python3 scripts/queues.py
+python3 scripts/check.py --merge
+```
+
+榜单下载固定到两个开源仓库的提交号。identity.py 可重新核对 Wikidata，cohort.py scratch/trial 可重采 2023 参照样本，measure.py 离线复算两位主角的试采指标。在线名单会变化，更新前要对比人物 ID 和每条源链接，避免污染已发出的队列。
