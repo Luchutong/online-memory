@@ -1,0 +1,31 @@
+person_id,name_zh,death_date,date_check,domain,primary_dimension,secondary_dimension,primary_owner,key_platforms,suggested_keywords,focus_angles
+leslie_cheung,张国荣,2003-04-01,matched,影视/音乐,ritual_anniversary,work_legacy,A,weibo|douyin|bilibili,张国荣|哥哥|四月一日|继续宠爱|风继续吹,4月1日跨代仪式纪念、影视金曲怀旧BGM与B站修复舞台
+wong_ka_kui,黄家驹,1993-06-30,matched,摇滚音乐,ritual_anniversary,controversy_news,A,douyin|bilibili|weibo,黄家驹|Beyond|海阔天空|光辉岁月|黄家驹墓碑,金曲翻唱与BGM复用、6月30日纪念与墓碑事件非周期回峰
+anita_mui,梅艳芳,2003-12-30,matched,音乐/影视,ritual_anniversary,work_legacy,A,weibo|douyin|bilibili,梅艳芳|梅姐|夕阳之歌|女人花,12月30日纪念、经典演唱会切片与女性偶像回忆
+teresa_teng,邓丽君,1995-05-08,matched,华语音乐,ritual_anniversary,ai_afterlife,A,douyin|bilibili|weibo,邓丽君|我只在乎你|甜蜜蜜|邓丽君虚拟人,抖音怀旧BGM跨代传播与官方授权全息/虚拟人复活
+kathy_chow,周海媚,2023-12-11,matched,影视演员,work_legacy,ritual_anniversary,A,weibo|douyin|bilibili,周海媚|周芷若|倚天屠龙记,经典角色滤镜压过本人叙事的现象、忌日回峰与剧集混剪
+ryuichi_sakamoto,坂本龙一,2023-03-28,matched,音乐/电影配乐,work_legacy,biography_review,A,bilibili|weibo|douyin,坂本龙一|教授|圣诞快乐劳伦斯先生|末代皇帝配乐,B站高质量乐评与BGM复用、文艺圈层长尾讨论
+ken_takakura,高仓健,2014-11-10,matched,影视演员,generation_gap,work_legacy,A,bilibili|weibo|douyin,高仓健|追捕|千里走单骑,银发代际与年轻网民的跨代际记忆衰减对照组
+kobe,科比·布莱恩特,2020-01-26,matched,体育,meme_symbol,ritual_anniversary,B,bilibili|douyin|weibo,科比|黑曼巴|曼巴精神|牢大|Mamba Out|孩子们我回来了,从悼念到抽象玩梗的身份剥离拐点、B站鬼畜与1月26日/8月24日周期
+billy_herrington,比利·海灵顿,2018-03-02,matched,网络亚文化,meme_symbol,subculture_icon,B,bilibili|douyin|weibo,比利海灵顿|森之妖精|哲学鬼畜|王的陨落,B站鬼畜区独立文化符号与“身份死亡”极端样本
+zhao_zhongxiang,赵忠祥,2020-01-16,matched,主持/配音,meme_symbol,ai_afterlife,B,bilibili|douyin|weibo,赵忠祥|动物世界配音|春天到了|赵忠祥AI配音,声音梗二次创作、配音模仿与AI合成语音延续
+michael_jackson,迈克尔·杰克逊,2009-06-25,matched,流行音乐,meme_symbol,work_legacy,B,bilibili|douyin|weibo,迈克尔杰克逊|MJ|太空步|鬼畜MJ,舞蹈模仿、音MAD二创与跨国流行符号的中文互联网常青机制
+akira_toriyama,鸟山明,2024-03-01,matched,漫画/ACG,work_legacy,subculture_icon,B,bilibili|weibo|douyin,鸟山明|龙珠|七龙珠|悟空|阿拉蕾,ACG核心圈层致敬浪潮、B站手书/混剪与作品世界观传承
+ng_man_tat,吴孟达,2021-02-27,matched,影视演员,work_legacy,meme_symbol,B,douyin|bilibili|weibo,吴孟达|达叔|周星驰吴孟达|重案组之虎,港片名场面短视频切片、台词梗与怀旧共情
+bruce_lee,李小龙,1973-07-20,matched,武术/电影,meme_symbol,work_legacy,B,douyin|bilibili|weibo,李小龙|精武门|截拳道|Be Water,半世纪后高度符号化的动作/哲学图腾与二创致敬
+zhang_xuefeng,张雪峰,2026-03-24,matched,教育/网红IP,knowledge_reuse,ritual_anniversary,C,douyin|weibo|bilibili,张雪峰|峰学蔚来|志愿填报|考研张雪峰|张雪峰切片,高考/考研季周期回峰、历史语录切片实用复用与企业账号持续运营
+ref038,左耳朵耗子,2023-05-13,matched,科技/互联网,knowledge_reuse,biography_review,C,bilibili|weibo|douyin,左耳朵耗子|陈皓|酷壳|CoolShell|耗子叔,技术博客/播客/专栏数字遗产在开发者圈层的持续检索与致敬
+yuan_longping,袁隆平,2021-05-22,matched,科学/公共功勋,civic_memory,ritual_anniversary,C,weibo|bilibili|douyin,袁隆平|袁爷爷|杂交水稻|禾下乘凉梦,公共功勋人物的弹幕礼仪、主流媒体推送与青年自发怀念对比
+deng_jiaxian,邓稼先,1986-07-29,matched,科学/公共功勋,civic_memory,generation_gap,C,bilibili|weibo|douyin,邓稼先|两弹元勋|奥本海默邓稼先,教科书/影视衍生带动的周期性关注与历史科普二创
+stephen_hawking,霍金,2018-03-14,matched,科学传播,knowledge_reuse,meme_symbol,C,bilibili|douyin|weibo,霍金|时间简史|霍金预言|霍金名言,科普符号、短视频“伪语录/营销号复用”与网络玩梗并存
+jin_yong,金庸,2018-10-30,matched,文学/IP,work_legacy,knowledge_reuse,C,bilibili|douyin|weibo,金庸|射雕英雄传|天龙八部|金庸武侠解读,武侠原著持续解说、影视翻拍带动的周期性讨论回潮
+qiong_yao,琼瑶,2024-12-04,matched,文学/影视剧,work_legacy,meme_symbol,C,weibo|bilibili|douyin,琼瑶|还珠格格|情深深雨濛濛|琼瑶台词|翩然离去,经典台词切片鬼畜与“体面告别”公共生命议题讨论
+li_yong,李咏,2018-10-25,matched,电视主持,biography_review,ritual_anniversary,C,weibo|douyin|bilibili,李咏|非常6+1|哈文悼念李咏|法图麦,家庭成员持续纪念触发的年度微博热搜与童年节目切片
+coco_lee,李玟,2023-07-05,matched,流行音乐,ai_afterlife,controversy_news,D,weibo|douyin|bilibili,李玟|CoCo|AI复活李玟|李玟录音|想你的365天,AI复活引发家属抗议与伦理争议、逝后节目风波导致的多次回峰
+barbie_hsu,徐熙媛,2025-02-02,matched,影视/娱乐,controversy_news,work_legacy,D,weibo|douyin|bilibili,大S|徐熙媛|流星花园|杉菜,突发离世高密度微博热搜、亲属舆情博弈与影视青春怀旧分化
+qiao_renliang,乔任梁,2016-09-16,matched,影视/音乐,ai_afterlife,digital_tombstone,D,weibo|douyin|bilibili,乔任梁|AI复活乔任梁|乔任梁微博评论区|乔任梁父母,AI复活未经授权争议与粉丝长期评论区打卡“数字墓碑”
+godfrey_gao,高以翔,2019-11-27,matched,影视演员,ai_afterlife,controversy_news,D,weibo|douyin|bilibili,高以翔|AI复活高以翔|王沥川|遇见王沥川,突发意外引发的行业安全记忆、角色滤镜与AI复活争议
+yao_beina,姚贝娜,2015-01-16,matched,音乐歌手,digital_tombstone,work_legacy,D,weibo|douyin|bilibili,姚贝娜|红颜劫|鱼|姚贝娜眼角膜|姚贝娜微博,影视OST持续回流、眼角膜捐献公益记忆与停更账号赛博树洞
+alien_huang,黄鸿升,2020-09-16,matched,综艺/音乐,digital_tombstone,ritual_anniversary,D,weibo|douyin|bilibili,黄鸿升|小鬼黄鸿升|地球上最浪漫的一首歌,挚友与粉丝圈层周年纪念、综艺名场面切片
+khalil_fong,方大同,2025-02-21,matched,独立音乐/R&B,work_legacy,digital_tombstone,D,bilibili|weibo|douyin,方大同|特别的人|爱爱爱|才二十三|梦想家,2025年离世引发的三平台音乐考古、B站乐评/翻唱与抖音BGM回潮
+mocha_official,墨茶Official,2021-01-10,review,B站UP主/数字墓碑,digital_tombstone,civic_memory,D,bilibili|weibo|douyin,墨茶Official|B站纪念账号|数字墓碑|赛博树洞,平台原生“纪念账号”产品机制与停更空间评论区长期陌生人打卡
