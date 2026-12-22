@@ -25,6 +25,7 @@ python3 -m unittest discover -s tests
 
 ## 核心入口
 
+- [进阶一轮：B 站历史弹幕 / 抖音热榜与人群画像拓展分工](docs/expansion_tasks/README.md) · [B 站历史弹幕脚本](scripts/harvest_bilibili_history_danmaku.py) · [抖音/B站/快手热榜解析脚本](scripts/parse_youth_hot_archives.py)
 - [报告与扩容阶段总分工](docs/report_tasks/README.md) · [科技报告提纲与摘要初稿](docs/report_outline.md) · [五个论点的描述统计复算](scripts/outline_stats.py)
 - [B 站视频扩容脚本](scripts/expand_bilibili_videos.py) · [B 站弹幕 XML 采集脱敏脚本](scripts/harvest_bilibili_danmaku.py) · [离线校验测试](tests/test_bilibili_expanded.py)
 - [三平台多元采集方案与口径指南](docs/collection_guide.md) · [30 人八维核心研究名单](data/meta/focus_roster.csv)

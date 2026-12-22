@@ -1,0 +1,7 @@
+format_id,source_format,source_name,collector,captured_date,raw_or_sample_path,record_count_or_scope,source_url,license_or_terms,notes
+F01,JSON,Wikimedia Analytics 中文维基百科日浏览量 API,auto,2026-12-21,data/raw/pageviews/ (本地原始JSON); data/clean/wiki_2015..2026.csv,162744条已确认日记录 + 22368条分端记录,https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html,CC0 / Wikimedia Analytics,已入库验收
+F02,Markdown,GitHub 开源热搜归档（微博/知乎/抖音/B站/快手）,auto+C,2026-12-22,data/raw/weibo-trending-hot-search/ + zhihu + website-hot-hub,微博85.5万 + 知乎29.6万 + 抖音/B站/快手约30万原始标题,https://github.com/cxyfreedom/website-hot-hub,MIT License,含本轮C组新增抖音/B站/快手热榜
+F03,CSV,三平台人工精标样本、抽样日志与巨量算数人群画像,A+B+C+D,2026-12-22,submissions/{A..D}/social_items.csv + data/clean/douyin_oceanengine_profile_{A..C}.csv,1932条精标 + 30人抖音画像,https://github.com/Luchutong/online-memory,研究自采公开元数据,已入库+本轮扩展
+F04,XML,B站公开静态弹幕池 XML,A+B+C,2026-12-22,data/pilot/bilibili_danmaku_xml_sample/{A..C}_*.xml + data/clean/bilibili_danmaku_{A..C}.csv.gz,目标50万-90万+条脱敏弹幕,https://comment.bilibili.com/,B站公开只读接口（已剔除user_crc32）,本轮A/B/C并行补齐
+F05,HTML/PDF,平台纪念账号官方政策网页(HTML)与公开行业白皮书/食环署年报(PDF),C+D,2026-12-22,data/pilot/policy_html_pdf/ (请登记实际归档文件),官方规则网页与公开年报原文,https://www.fehd.gov.hk/,公开政策与政府公开年报,本轮C组补齐第5种源生原始格式
+F06,Protobuf,B站经典老视频跨年历史弹幕快照（可选进阶）,A+B,2026-12-22,"data/raw/bilibili_history_dm/ (本地原始.so); data/clean/bilibili_history_danmaku_{A,B}.csv.gz",6-8条标志性视频跨年快照（已剔除midHash）,https://api.bilibili.com/x/v2/dm/web/history/seg.so,个人正常账号低频学术抽样,仅存脱敏CSV，严禁提交SESSDATA

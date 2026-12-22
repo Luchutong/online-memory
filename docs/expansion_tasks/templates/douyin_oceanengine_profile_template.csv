@@ -1,0 +1,2 @@
+person_id,name_zh,group,query_keyword,window_start,window_end,captured_date,douyin_composite_index_avg,douyin_search_index_avg,age_18_23_pct,age_24_30_pct,age_31_40_pct,age_41_50_pct,age_50plus_pct,age_18_23_tgi,age_24_30_tgi,top_related_words,source_url,collector,notes
+leslie_cheung,张国荣,A,张国荣,2026-03-01,2026-04-30,2026-12-22,,,,,,,,,,示例词1|示例词2,https://trendinsight.oceanengine.com/arithmetic-index,A,示例行提交前请替换（未知数值留空不填0）
