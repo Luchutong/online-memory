@@ -24,8 +24,13 @@
   "danmaku": 245357,
   "people": 10
  },
+ "history": {
+  "danmaku": 8111,
+  "snapshots": 16,
+  "people": 4
+ },
  "outputs": {
-  "figures": 7,
-  "tables": 11
+  "figures": 8,
+  "tables": 13
  }
 }

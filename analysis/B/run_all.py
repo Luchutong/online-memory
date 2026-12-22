@@ -5,8 +5,8 @@
     python3 scripts/harvest_bilibili_danmaku.py --group B --per-person-top 15 --workers 1 --delay 1.0
     python3 analysis/B/run_all.py
 
-产出 analysis/B/figures/S02..R10.png、tables/*.csv 与 results.csv、run_metadata.json。
-扩容与弹幕文件缺失时，脚本自动退回精标口径并照常产出图表。
+产出 analysis/B/figures/S02..R11.png、tables/*.csv 与 results.csv、run_metadata.json。
+扩容与弹幕文件缺失时，脚本自动退回精标口径并照常产出图表；历史弹幕快照缺失时跳过 R11。
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from sample import build_s08, build_sample, annotate
 from identity_audit import build_r07
 from classify import build_r08
 from ai_review import build_r10
+from history_shift import build_r11
 from large_scale import (
     danmaku_totals, danmaku_yearly, load_expanded, predict_titles, source_mix,
     summarise_predictions,
@@ -36,6 +37,8 @@ from large_scale import (
 REPRO = ("python3 scripts/check.py --merge && "
          "python3 scripts/expand_bilibili_videos.py --group B --target 200 --max-bfs-seeds 35 && "
          "python3 scripts/harvest_bilibili_danmaku.py --group B --per-person-top 15 --workers 1 --delay 1.0 && "
+         "python3 scripts/harvest_bilibili_history_danmaku.py --group B "
+         "--targets-csv docs/expansion_tasks/history_targets_B.csv --parse-only && "
          "python3 analysis/B/run_all.py")
 
 
@@ -87,6 +90,7 @@ def main():
     r07 = build_r07(labelled, dm_yearly)
     r08 = build_r08(labelled, year_rows)
     r10 = build_r10(items)
+    r11 = build_r11()
 
     exp_note = (f"扩容 {len(expanded)} 条视频、弹幕 {dm_total:,} 条" if expanded else "未纳入扩容数据")
     pred_note = ""
@@ -99,6 +103,23 @@ def main():
         trend_note = (f"科比弹幕符号词占比 {trend['first_year']} 年 {trend['first_symbol']}% → "
                       f"{trend['last_year']} 年 {trend['last_symbol']}%；身份词 "
                       f"{trend['first_identity']}% → {trend['last_identity']}%")
+
+    hist_note = ""
+    if r11.get("shifts"):
+        d = {s["person_id"]: s for s in r11["shifts"]}
+        parts = []
+        if d.get("kobe"):
+            k = d["kobe"]
+            parts.append(f"科比符号玩梗词 {k['symbol_share_first']}% → {k['symbol_share_last']}%"
+                         f"（峰值在 {k['symbol_peak_date']}）")
+        if d.get("coco_lee"):
+            c = d["coco_lee"]
+            parts.append(f"李玟哀悼词 {c['grief_share_first']}% → {c['grief_share_last']}%、"
+                         f"作品记忆词 {c['identity_only_share_first']}% → {c['identity_only_share_last']}%")
+        if d.get("billy_herrington"):
+            b = d["billy_herrington"]
+            parts.append(f"比利哀悼词 {b['grief_share_first']}% → {b['grief_share_last']}%")
+        hist_note = "；".join(parts)
 
     rows = [
         {
@@ -149,7 +170,7 @@ def main():
                           f"其余 {r07['kobe_other'][0]}/{r07['kobe_other'][1]} 条含姓名；"
                           f"身份保留度初标—复标一致率 {r07['agreement']:.1%}，κ={r07['kappa']:.3f}；"
                           + (trend_note or "弹幕年度演化未生成"),
-            "limitations": "只判标题是否出现姓名/绰号，未核画面与配音；一致率为同一标注者的初标—复标比较，跨标注者 κ 待 C 返回；弹幕词表为预设，未做同义词扩展",
+            "limitations": "只判标题是否出现姓名/绰号，未核画面与配音；一致率为同一标注者的初标—复标比较，跨标注者 κ 待 C 返回；弹幕词表为预设，未做同义词扩展，且刻意不含“直升机”等事故细节词（避免复述二次伤害、符合平台规范，且该词无法区分悼念与嘲弄）",
             "reproduce_command": REPRO,
         },
         {
@@ -177,6 +198,17 @@ def main():
             "limitations": "只核公开页面与标题，未查授权合同；未知不等于未授权；扩容视频未逐条复核授权",
             "reproduce_command": REPRO,
         },
+        {
+            "figure_id": "R11", "title": "历史弹幕跨年语义拐点（周年快照）",
+            "figure_file": "figures/R11.png", "table_file": "tables/R11_history.csv",
+            "sample_size": f"{r11['people']} 人 × {r11['snapshots']} 次快照，共 {r11['n']:,} 条历史弹幕",
+            "window_and_unit": "4 条高播视频 × 4 个周年节点；条与占该快照弹幕的比例",
+            "key_result": hist_note or "未取得历史弹幕快照",
+            "limitations": "每快照只返回截至该日的近端一段弹幕（受分片上限约束），比较的是“节点近端话语”而非全量累计；"
+                           "身份词表含 rip/一路走好/致敬 等与哀悼词重叠的表述，图中改为“去掉哀悼词的本名/作品记忆词”；"
+                           "抓取需本人登录态，通过本机浏览器页面内请求完成，脚本不接收也不保存 Cookie",
+            "reproduce_command": REPRO,
+        },
     ]
     write_csv(B_DIR / "results.csv",
               ["figure_id", "title", "figure_file", "table_file", "sample_size",
@@ -188,12 +220,15 @@ def main():
             "cv": {"folds": r08["folds"], "near_dup_jaccard": 0.7},
             "expansion": {"videos": len(expanded), "danmaku": dm_total,
                           "people": len({r["person_id"] for r in expanded}) if expanded else 0},
-            "outputs": {"figures": 7, "tables": 11}}
+            "history": {"danmaku": r11["n"], "snapshots": r11["snapshots"],
+                        "people": r11["people"]},
+            "outputs": {"figures": 8, "tables": 13}}
     (B_DIR / "run_metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1),
                                             encoding="utf-8")
     print(json.dumps({"sample": len(labelled), "r07_kappa": r07["kappa"],
                       "r08_f1": r08["macro_f1"], "expanded": len(expanded),
-                      "danmaku": dm_total, "trend": trend}, ensure_ascii=False))
+                      "danmaku": dm_total, "history": r11["n"], "trend": trend},
+                     ensure_ascii=False))
 
 
 if __name__ == "__main__":
