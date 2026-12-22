@@ -55,6 +55,12 @@ python3 -m unittest discover -s tests
 - 抽检只覆盖 80 条标题与 4 个探针，未做全量人工去噪；“存疑”条目按要求保留并标注。
 - 跨标注者 κ 仍待 C 回填 `blind_for_C.csv`；身份线索只判标题表层，未核画面与配音。
 
+## 五、进阶拓展（Round-2）进度
+
+- 任务一（扩容 + 实时弹幕 XML）已完成并入库：1,818 条视频、245,357 条弹幕。
+- 任务二（跨年历史弹幕快照，Protobuf）已选定 4 条目标视频与 16 个快照日（`docs/expansion_tasks/history_targets_B.csv`），**待本人 B 站登录态 `BILI_SESSDATA` 在本地终端静默导入后执行**，预计产出 `data/clean/bilibili_history_danmaku_B.csv.gz` 与 `bilibili_history_coverage_B.csv`。
+- 任务三（巨量算数抖音人群画像）已生成 10 行骨架 `data/clean/douyin_oceanengine_profile_B.csv`，**待本人手机号登录巨量算数后回填**；官方未收录者保持数值列留空并在 `notes` 注明。
+
 ## 交接
 
 - **给 C**：`tables/blind_for_C.csv` 60 条（已隐藏初标与检索词），回填后计算跨标注者 κ。
