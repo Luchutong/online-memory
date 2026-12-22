@@ -1,13 +1,17 @@
-# A · 关注轨迹、回落时间与周年效应（交付说明）
+# A · B 站扩容清洗 + 关注轨迹、回落时间与周年效应（交付说明）
 
-负责论点一、二，交付 Spark MLlib K-means、AFT 回归两种方法与 S09/S10、R01–R05 七组图表。正文由 D 撰写。数据起点为该任务书指定的仓库版本，分析只读 `scratch/accepted.csv` 中 `metric=views` 的已通过日记录，不叠加分端和试采数据。
+负责论点一、二，交付 A 组 10 人 B 站视频与弹幕 XML 清洗数据、Spark MLlib K-means、AFT 回归两种方法，以及 S09/S10、R01–R05 七组图表。正文由 D 撰写。百科建模只读 `scratch/accepted.csv` 中 `metric=views` 的已通过日记录，不叠加分端和试采数据；弹幕对照另用 A 组 B 站公开视频/弹幕大样本，两类口径在结果中分别标注。
 
 ## 复跑
 
 ```bash
 python3 scripts/check.py --merge
+python3 scripts/expand_bilibili_videos.py --group A --target 200 --max-bfs-seeds 35
+python3 scripts/harvest_bilibili_danmaku.py --group A --per-person-top 15 --workers 1 --delay 1.0
 python3 analysis/A/run_all.py
 ```
+
+前两条为 A 组 B 站扩容采集（零登录公开接口、礼貌限速、断点续传），原始 `data/raw/` 不入库；`data/clean/` 下只提交脱敏清洗表与脱敏 XML 样本。
 
 依赖版本与随机种子见 `run_metadata.json`；本次实测为 Python 3.13.14、numpy 2.5.5、pandas 2.3.3、scipy 1.18.1、matplotlib 3.11.2、scikit-learn 1.10.0、lifelines 0.30.3、PySpark 3.5.10（JDK 1.8），随机种子 **42**。所有结果图与同号底表位于 `figures/`、`tables/`，逐图摘要填入 `results.csv`。
 
@@ -15,11 +19,13 @@ python3 analysis/A/run_all.py
 
 | 任务项 | 交付 |
 |---|---|
+| A 组 10 人 B 站视频扩容 + 弹幕 XML 采集清洗（脱敏） | `data/clean/bilibili_videos_A.csv`（2049 条）、`bilibili_expansion_log_A.csv`、`bilibili_danmaku_A.csv.gz`（278,218 条）、`bilibili_danmaku_coverage_A.csv`、`bilibili_danmaku_summary_A.csv`、`data/pilot/bilibili_danmaku_xml_sample/A_*.xml`（4 份脱敏样本） |
 | 日表覆盖、缺日与排除理由；−56..−8 基线；完整窗口筛选 | `S10.csv`、`S10.png`；36 人入选（核心 16 人），逐人排除理由在表内 |
 | 科比、张雪峰绝对量/相对量；回落日；右删失 | `R01.csv/.png`、`decay_censoring.csv`；科比第 155 天回落，张雪峰 270 天内删失 |
 | AFT 回归、删失人数、效应区间、与非参数生存曲线比较；3x/5x 与消息日 ±1 天敏感性 | `aft_regression.csv`、`aft_vs_km.csv`、`R02.csv/.png` |
 | Spark MLlib K-means 周轨迹聚类；K、种子、轮廓系数、重采样稳定性；保留非典型人物 | `cluster_diagnostics.csv`、`cluster_labels.csv`、`R03.csv/.png` |
 | 5 人 2022–2025 周年；±28 天平移对照；非周年安慰剂；榜单缺档/重映/突发新闻 | `anniversary_windows.csv`、`placebo_windows.csv`、`R04.csv/.png`、`R05.csv/.png` |
+| 新增：B 站旧视频弹幕周年/长尾回峰，与百科倍数并列 | `danmaku_anniversary_windows.csv`、`danmaku_anniversary_summary.csv`；R04 图双面板（百科 + 弹幕） |
 | 给 C 核对首周特征、复跑 C 留出评估；向 D 提交回落/删失表、聚类标签、周年底表与 7 组图 | `first_week_handoff_C.csv`、`holdout_rerun_C.csv`、`holdout_summary_C.csv`；本目录全部图表与底表 |
 
 ## 口径与关键结果
@@ -27,7 +33,8 @@ python3 analysis/A/run_all.py
 - **回落**：以逝世日为第 0 天，生前第 −56 至 −8 天（49 天）日浏览中位数为基线；自第 7 天起，连续 14 天**以当日结尾的七日移动中位数**低于 2 倍基线，取首日为回落日；共同随访至第 270 天，最后可判定起始日为第 257 天，未达者按右删失。
 - **生存分析**：2 倍基线下 36 人中 31 人回落、5 人右删失；KM 中位回落 66 天，Weibull AFT 中位 55.36 天。AFT 时间比：log(生前基线) 0.669 [0.509, 0.879]；核心名单 5.25 [1.81, 15.26]；首周倍数 1.020 [1.002, 1.038]。核心/非核心 log-rank p=0.1353，不据此断言两组回落分布显著不同。
 - **聚类**：第 0–265 天切为 38 个完整周，周均浏览按生前基线归一、截尾 20 倍；Spark MLlib K-means 比较 K=2..6 的轮廓系数与 15 次重采样 ARI，综合最优 K=4（轮廓 0.4242，ARI 0.5521，簇规模 23/10/1/2）。非典型轨迹（离群或小簇）3 人全部保留：ref045、ref086、张雪峰。逐 K 诊断见 `cluster_diagnostics.csv`。
-- **周年**：张国荣 2022–2025 年倍数为 8.87/20.67/11.02/7.60，金庸为 1.43/0.96/0.92/0.72；20 个周年窗口对 160 个安慰剂窗口（距周年 ±60/120/180/240 天）配对比较，Wilcoxon p=0.0001。周年窗口微博归档缺档 0 个，窗口内标题日数与事件逐窗记录于底表。
+- **周年（百科）**：张国荣 2022–2025 年倍数为 8.87/20.67/11.02/7.60，金庸为 1.43/0.96/0.92/0.72；20 个周年窗口对 160 个安慰剂窗口（距周年 ±60/120/180/240 天）配对比较，Wilcoxon p=0.0001。周年窗口微博归档缺档 0 个，窗口内标题日数与事件逐窗记录于底表。
+- **周年（B 站弹幕长尾回峰）**：以发布≥2 年的旧视频为对象，取周年/纪念日 ±1 天 vs 平移 ±28 天的日均弹幕倍数。张国荣忌日（4/1）年均 2.69 倍、5 年中 4 年 >2 倍；坂本龙一圣诞作品回峰年均 5.43 倍、最高 12.0 倍；黄家驹 1.90 倍、梅艳芳 1.56 倍。邓丽君、方大同旧视频样本稀疏（多数视频发布不满 2 年），倍数不稳健。**弹幕为实时弹幕池截断口径，非全量历史；2026 年数据截至采集日，未到的周年 obs=0，解读需谨慎。**
 
 **回落不等于公众遗忘**：回落只描述七日移动中位数相对生前基线降到阈值以下；科比回落日之后仍出现第 264–270 天 2.10 倍的末周值，金庸等人物周年仍可回峰。
 

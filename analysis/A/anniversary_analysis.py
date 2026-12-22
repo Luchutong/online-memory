@@ -41,7 +41,7 @@ def _window_metrics(v, headlines, archive_valid, events_by_person, center: date,
     }
 
 
-def build_anniversary(people, roster, views, headlines, events, archive_valid):
+def build_anniversary(people, roster, views, headlines, events, archive_valid, danmaku=None):
     events_by_person: dict[str, list[dict]] = {}
     for e in events:
         events_by_person.setdefault(e["person_id"], []).append(e)
@@ -116,8 +116,10 @@ def build_anniversary(people, roster, views, headlines, events, archive_valid):
         })
     pd.DataFrame(per_person).to_csv(TAB_DIR / "anniversary_person_summary.csv", index=False, encoding="utf-8-sig")
 
-    # R04 图：逐年倍数
-    fig, ax = plt.subplots(figsize=(11, 5))
+    # R04 图：双面板——上=百科周年倍数，下=弹幕周年倍数（旧视频长尾回峰）
+    has_dm = danmaku is not None and not danmaku.empty
+    fig, axes = plt.subplots(2, 1, figsize=(11, 9.2), sharex=True)
+    ax = axes[0]
     x = np.arange(len(ANNIVERSARY_YEARS))
     w = 0.15
     for i, pid in enumerate(ANNIVERSARY_PEOPLE):
@@ -128,13 +130,36 @@ def build_anniversary(people, roster, views, headlines, events, archive_valid):
         for xi, val in zip(x + (i - 2) * w, vals):
             if np.isfinite(val):
                 ax.text(xi, val + 0.25, f"{val:.1f}", ha="center", fontsize=7)
-    ax.axhline(1, color="#4a5568", ls="--", lw=1, label="对照窗基准 = 1")
-    ax.set_xticks(x, [str(y) for y in ANNIVERSARY_YEARS])
-    ax.set_xlabel("年份（周年为逝世月日，观察窗 3 天，对照窗整窗平移 ±28 天共 6 天）")
-    ax.set_ylabel("周年窗日均浏览 / 对照窗日均浏览（倍数）")
-    ax.set_title("R04 周年与平移对照的逐年倍数", fontsize=13)
+    ax.axhline(1, color="#4a5568", ls="--", lw=1)
+    ax.set_ylabel("百科：周年窗 / 对照窗\n日均浏览（倍数）")
+    ax.set_title("A. 百科日表周年倍数（逝世月日 ±1 天 vs 平移 ±28 天）", fontsize=11)
     ax.legend(ncol=5, fontsize=8)
-    fig.tight_layout()
+
+    ax2 = axes[1]
+    if has_dm:
+        dm_pids = list(dict.fromkeys(danmaku["person_id"]))
+        w2 = 0.7 / max(len(dm_pids), 1)
+        for i, pid in enumerate(dm_pids):
+            sub = danmaku[danmaku["person_id"] == pid].set_index("year")
+            vals = []
+            for yr in ANNIVERSARY_YEARS:
+                v = sub.loc[yr, "danmaku_ratio"] if yr in sub.index else np.nan
+                vals.append(float(v) if v != "" and pd.notna(v) else np.nan)
+            color = PALETTE[i % len(PALETTE)]
+            ax2.bar(x + (i - (len(dm_pids) - 1) / 2) * w2, vals, width=w2,
+                    color=color, alpha=0.85, label=roster.get(pid, {}).get("name_zh", pid))
+        ax2.axhline(1, color="#4a5568", ls="--", lw=1)
+        ax2.set_ylabel("弹幕：周年窗 / 对照窗\n日均弹幕（倍数）")
+        ax2.set_title("B. B 站旧视频弹幕周年回峰（发布≥2 年；实时弹幕池截断，非全量历史）", fontsize=11)
+        ax2.legend(ncol=6, fontsize=7.5)
+    else:
+        ax2.text(0.5, 0.5, "弹幕数据未生成（先运行 harvester）", ha="center", va="center",
+                 transform=ax2.transAxes, fontsize=11, color="#718096")
+        ax2.set_title("B. B 站旧视频弹幕周年回峰（缺失）", fontsize=11)
+    ax2.set_xticks(x, [str(y) for y in ANNIVERSARY_YEARS])
+    ax2.set_xlabel("年份（周年为逝世月日/作品纪念日；2026 年数据截至采集日）")
+    fig.suptitle("R04 周年与平移对照的逐年倍数（百科 + B 站弹幕并列）", fontsize=13)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     save_fig(fig, "R04")
 
     # R05 图：周年 vs 安慰剂分布 + 逐人差值

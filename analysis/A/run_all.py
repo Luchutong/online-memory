@@ -27,9 +27,13 @@ from coverage_plots import build_s09, build_s10
 from decay_analysis import build_decay_and_aft, build_r01
 from cluster_analysis import build_r03, _ensure_java_home
 from anniversary_analysis import build_anniversary
+from danmaku_anniversary import build_danmaku_anniversary
 from handoff_c import build_first_week_handoff, rerun_holdout_c
 
-REPRO = "python3 scripts/check.py --merge && python3 analysis/A/run_all.py"
+REPRO = ("python3 scripts/check.py --merge && "
+         "python3 scripts/expand_bilibili_videos.py --group A --target 200 --max-bfs-seeds 35 && "
+         "python3 scripts/harvest_bilibili_danmaku.py --group A --per-person-top 15 --workers 1 --delay 1.0 && "
+         "python3 analysis/A/run_all.py")
 
 
 def _pyspark_version():
@@ -48,7 +52,8 @@ def main():
     r01 = build_r01(people, roster, views)
     r02 = build_decay_and_aft(people, roster, views, r01)
     r03 = build_r03(people, roster, views)
-    r04 = build_anniversary(people, roster, views, headlines, events, archive_valid)
+    dm_ann = build_danmaku_anniversary()
+    r04 = build_anniversary(people, roster, views, headlines, events, archive_valid, danmaku=dm_ann)
     fw = build_first_week_handoff(people, roster, views)
     holdout = rerun_holdout_c(fw)
 
@@ -108,12 +113,12 @@ def main():
             "reproduce_command": REPRO,
         },
         {
-            "figure_id": "R04", "title": "周年与平移对照的逐年倍数",
+            "figure_id": "R04", "title": "周年与平移对照的逐年倍数（百科 + B 站弹幕并列）",
             "figure_file": "figures/R04.png", "table_file": "tables/R04.csv",
-            "sample_size": f"{r04['anniversary_windows']} 个周年窗口（5 人 × 2022–2025）；底表 tables/anniversary_windows.csv",
-            "window_and_unit": "周年前后各 1 天共 3 天 vs 整窗平移 ±28 天共 6 天；日均浏览倍数",
-            "key_result": "张国荣四年 8.87/20.67/11.02/7.60 倍，金庸 1.43/0.96/0.92/0.72 倍；黄家驹、梅艳芳、邓丽君见底表；窗口内微博标题日数同步记录",
-            "limitations": "周年分析允许纳入无生前基线对象；榜单缺档时跳过该窗口；单次标题上榜按日计，不能解释为独立发帖人数",
+            "sample_size": f"百科 {r04['anniversary_windows']} 个周年窗（5 人 × 2022–2025）；弹幕 {len(dm_ann)} 个窗（A 组 6 人 2022–2026，旧视频发布≥2 年）；底表 tables/anniversary_windows.csv、danmaku_anniversary_windows.csv",
+            "window_and_unit": "周年 ±1 天共 3 天 vs 整窗平移 ±28 天共 6 天；日均浏览倍数与日均弹幕倍数并列",
+            "key_result": "百科：张国荣四年 8.87/20.67/11.02/7.60 倍，金庸 1.43/0.96/0.92/0.72 倍；弹幕旧视频长尾回峰：张国荣忌日年均 2.69 倍（4/5 年>2x）、坂本龙一圣诞年均 5.43 倍（最高 12.0 倍），黄家驹/梅艳芳/邓丽君/方大同见底表",
+            "limitations": "弹幕为实时弹幕池截断口径（非全量历史），2026 年截至采集日，未到的周年 obs=0；周年分析允许纳入无生前基线对象；榜单缺档时跳过该窗口；单次标题上榜按日计，不能解释为独立发帖人数",
             "reproduce_command": REPRO,
         },
         {
