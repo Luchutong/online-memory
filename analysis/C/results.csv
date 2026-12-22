@@ -1,0 +1,7 @@
+figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
+S01,各来源采集、待核与纳入数量,figures/S01.png,tables/S01.csv,,,,,
+S04,作品相对逝世日的发布时间分布,figures/S04.png,tables/S04.csv,,,,,
+S05,各平台互动字段缺测率,figures/S05.png,tables/S05.csv,,,,,
+S07,各人物逝后作品数量,figures/S07.png,tables/S07.csv,,,,,
+R06,张雪峰两年 5–7 月榜单与查阅量分面图,figures/R06.png,tables/R06.csv,,,,,
+R09,留出人物上的两种回归误差与基线,figures/R09.png,tables/R09.csv,,,,,

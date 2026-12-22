@@ -1,0 +1,8 @@
+figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
+S02,30 人与三平台的单条内容覆盖矩阵,figures/S02.png,tables/S02.csv,,,,,
+S03,单条作品与话题入口构成,figures/S03.png,tables/S03.csv,,,,,
+S06,八类记忆标签的样本分布,figures/S06.png,tables/S06.csv,,,,,
+S08,抽样关键词与排序方式分布,figures/S08.png,tables/S08.csv,,,,,
+R07,姓名显现与独立身份复标对照,figures/R07.png,tables/R07.csv,,,,,
+R08,内容分类混淆矩阵及误判例,figures/R08.png,tables/R08.csv,,,,,
+R10,数字纪念与 AI 标签复核前后流向,figures/R10.png,tables/R10.csv,,,,,

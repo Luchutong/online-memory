@@ -1,0 +1,8 @@
+figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
+S09,榜单归档有效日期日历,figures/S09.png,tables/S09.csv,,,,,
+S10,人物日表可用前史和随访长度,figures/S10.png,tables/S10.csv,,,,,
+R01,科比与张雪峰的绝对量和相对量曲线,figures/R01.png,tables/R01.csv,,,,,
+R02,回落阈值敏感性与删失标记,figures/R02.png,tables/R02.csv,,,,,
+R03,逐周轨迹聚类与簇内差异,figures/R03.png,tables/R03.csv,,,,,
+R04,周年与平移对照的逐年倍数,figures/R04.png,tables/R04.csv,,,,,
+R05,周年和安慰剂日期的差异,figures/R05.png,tables/R05.csv,,,,,
