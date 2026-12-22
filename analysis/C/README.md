@@ -1,6 +1,6 @@
 # C 组交接材料 · 热度预测与旧作复用
 
-对应 [任务 #8](https://github.com/Luchutong/online-memory/issues/8)。D 可先读 [六图结果表](results.csv)、[逐人留出结果](tables/holdout.csv) 和 [跨来源月表](tables/R06.csv)。分析使用 12f4d4a 的样本，核对时的 main 为 0406965，二者的 data、submissions 与 scripts/check.py 无差异。
+对应 [报告任务 #8](https://github.com/Luchutong/online-memory/issues/8) 与 [进阶拓展 #12](https://github.com/Luchutong/online-memory/issues/12)。D 可先读 [六图结果表](results.csv)、[逐人留出结果](tables/holdout.csv) 和 [跨来源月表](tables/R06.csv)。分析使用 12f4d4a 的样本，核对时的 main 为 0406965，二者的 data、submissions 与 scripts/check.py 无差异。
 
 ## 进阶一轮（Round-2，Issue #12）
 
