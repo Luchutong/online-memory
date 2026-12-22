@@ -28,7 +28,7 @@ def relabel_identity(row):
     return ""
 
 
-def build_r07(labelled):
+def build_r07(labelled, yearly=None):
     rows = []
     for r in labelled:
         if r["relabel_class"] not in CLASSES:
@@ -68,8 +68,8 @@ def build_r07(labelled):
     labels = ["high", "medium", "low"]
     matrix = np.array([[flow[(a, b)] for b in labels] for a in labels])
 
-    fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.8), gridspec_kw={"width_ratios": [1, 1.15, 1]})
-    ax = axes[0]
+    fig, axes = plt.subplots(2, 2, figsize=(14.2, 9.0))
+    ax = axes[0][0]
     groups = ["科比 30 条·玩梗", "科比 30 条·其余", "全样本·玩梗", "全样本·致敬/复用"]
     vals = [rate(meme_k), rate(other_k),
             rate([r for r in rows if r["class"] == "玩梗"]),
@@ -84,7 +84,7 @@ def build_r07(labelled):
     ax.set_title("R07-a 姓名显现率：玩梗 vs 其余")
     plt.setp(ax.get_xticklabels(), rotation=18, ha="right", fontsize=8)
 
-    ax = axes[1]
+    ax = axes[0][1]
     im = ax.imshow(matrix, cmap="Oranges")
     ax.set_xticks(range(3), [f"复标 {l}" for l in labels])
     ax.set_yticks(range(3), [f"初标 {l}" for l in labels])
@@ -95,7 +95,7 @@ def build_r07(labelled):
     ax.set_title(f"R07-b 身份保留度：初标 → 复标\n一致率 {agreement:.1%}，κ={kappa:.3f}（初标—复标）")
     ax.grid(False)
 
-    ax = axes[2]
+    ax = axes[1][0]
     x = np.arange(3)
     for i, cls in enumerate(("玩梗", "复用", "致敬")):
         sub = [r for r in rows if r["class"] == cls]
@@ -110,6 +110,34 @@ def build_r07(labelled):
     ax.set_ylabel("条数")
     ax.set_title("R07-c 复标类别内的指代线索构成")
     ax.legend(frameon=False, fontsize=8)
+
+    ax = axes[1][1]
+    if yearly:
+        persons = ["kobe", "billy_herrington", "zhao_zhongxiang"]
+        colors = {persons[0]: PALETTE[0], persons[1]: PALETTE[2], persons[2]: PALETTE[3]}
+        for pid in persons:
+            sub = [r for r in yearly if r["person_id"] == pid and int(r["danmaku"]) >= 200]
+            if not sub:
+                continue
+            sub.sort(key=lambda r: int(r["year"]))
+            years = [int(r["year"]) for r in sub]
+            ax.plot(years, [float(r["symbol_share"]) for r in sub], marker="o", ms=3,
+                    color=colors[pid], label=f"{pid} 符号玩梗词")
+            ax.plot(years, [float(r["identity_share"]) for r in sub], marker="s", ms=3,
+                    linestyle="--", color=colors[pid], alpha=0.65, label=f"{pid} 身份/致敬词")
+        all_years = sorted({int(r["year"]) for r in yearly if int(r["danmaku"]) >= 200})
+        if all_years:
+            ax.set_xticks(list(range(2011, 2027, 3)))
+            ax.set_xlim(min(all_years) - 0.6, max(all_years) + 0.6)
+            ax.set_ylim(0, max(20.5, ax.get_ylim()[1]))
+        ax.set_ylabel("弹幕提及占比（%）")
+        ax.set_title("R07-d 弹幕年度演化：符号玩梗词 vs 身份/致敬词")
+        ax.legend(fontsize=6.4, ncol=3, frameon=False, loc="upper center",
+                  bbox_to_anchor=(0.5, -0.12))
+        plt.setp(ax.get_xticklabels(), fontsize=8)
+    else:
+        ax.text(0.5, 0.5, "未生成弹幕数据", ha="center")
+        ax.axis("off")
     save_fig(fig, "R07")
 
     return {

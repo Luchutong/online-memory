@@ -13,6 +13,7 @@ import random
 from collections import Counter, defaultdict
 
 import matplotlib.pyplot as plt
+import numpy as np
 
 from common import (
     CLASSES, PALETTE, PLATFORM_ZH, B_DIR, SEED, TAB_DIR, ensure_dirs,
@@ -109,7 +110,10 @@ def annotate(sample):
     return labelled
 
 
-def build_s08(logs):
+def build_s08(logs, source_rows=None):
+    b_logs = [r for r in logs if r.get("collector") == "B"]
+    if b_logs:
+        logs = b_logs
     kw = Counter()
     sort_platform = defaultdict(Counter)
     for r in logs:
@@ -117,20 +121,21 @@ def build_s08(logs):
             k = k.strip()
             if k:
                 kw[k] += 1
-        mode = r.get("sort_mode", "").strip() or "未记录"
-        mode = mode.replace("最多播放", "最多播放").split("/")[0].strip()
-        sort_platform[r["platform"]][mode] += 1
+        raw_mode = r.get("sort_mode", "").strip() or "未记录"
+        modes = [m.strip() for m in raw_mode.split("/") if m.strip()] or ["未记录"]
+        for mode in modes:
+            sort_platform[r["platform"]][mode] += 1
     top = kw.most_common(15)
     rows = [{"rank": i, "query_keyword": k, "log_count": n} for i, (k, n) in enumerate(top, 1)]
     write_csv(TAB_DIR / "S08.csv", ["rank", "query_keyword", "log_count"], rows)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.4), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(17.4, 5.4), gridspec_kw={"width_ratios": [1.2, 1, 1]})
     ax = axes[0]
     names = [k for k, _ in top][::-1]
     vals = [n for _, n in top][::-1]
     ax.barh(names, vals, color=PALETTE[0])
     ax.set_xlabel("出现该检索词的采样日志条数")
-    ax.set_title("S08-a 采样检索词频次（Top 15，四组日志合并）")
+    ax.set_title("S08-a B 组采样检索词频次（Top 15）")
     for y, v in enumerate(vals):
         ax.text(v + 0.15, y, str(v), va="center", fontsize=8)
 
@@ -146,8 +151,26 @@ def build_s08(logs):
                color=PALETTE[mi % len(PALETTE)], label=mode)
         bottoms = [b + v for b, v in zip(bottoms, vals)]
     ax.set_ylabel("采样日志条数")
-    ax.set_title("S08-b 排序方式分布（按平台）")
+    ax.set_title("S08-b B 组排序方式分布（按平台）")
     ax.legend(fontsize=8, frameon=False)
+
+    ax = axes[2]
+    if source_rows:
+        pids = [r["person_id"] for r in source_rows]
+        bottoms = np.zeros(len(pids))
+        for key, color, label in (("existing", PALETTE[0], "精标已有"),
+                                  ("bfs", PALETTE[2], "相关推荐 BFS"),
+                                  ("search", PALETTE[3], "站内检索")):
+            vals = np.array([r.get(key, 0) for r in source_rows])
+            ax.bar(pids, vals, bottom=bottoms, color=color, label=label)
+            bottoms += vals
+        ax.set_ylabel("扩容视频数")
+        ax.set_title("S08-c 扩容来源构成（按人物）")
+        ax.legend(fontsize=8, frameon=False)
+        plt.setp(ax.get_xticklabels(), rotation=40, ha="right", fontsize=7)
+    else:
+        ax.text(0.5, 0.5, "未生成扩容数据", ha="center")
+        ax.axis("off")
     save_fig(fig, "S08")
     return {"keywords": len(kw), "top": top[:5], "logs": len(logs)}
 

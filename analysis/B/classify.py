@@ -66,7 +66,7 @@ def build_pipeline():
     return Pipeline([
         ("tfidf", TfidfVectorizer(analyzer="char", ngram_range=(2, 3), min_df=1,
                                   sublinear_tf=True, max_features=20000)),
-        ("lr", LogisticRegression(max_iter=2000, C=1.0, class_weight="balanced",
+        ("lr", LogisticRegression(max_iter=2000, alpha=1.0, class_weight="balanced",
                                   random_state=SEED)),
     ])
 
@@ -86,7 +86,7 @@ def run_cv(texts, y, groups):
     return pred, proba, cv
 
 
-def build_r08(labelled):
+def build_r08(labelled, year_rows=None):
     rows = [r for r in labelled if r["relabel_class"] in CLASSES]
     texts = [r["title"] for r in rows]
     y = np.array([r["relabel_class"] for r in rows])
@@ -139,8 +139,8 @@ def build_r08(labelled):
     write_csv(TAB_DIR / "R08_confusion.csv",
               ["gold", *[f"pred_{c}" for c in classes]], cm_rows)
 
-    fig = plt.figure(figsize=(13.2, 4.9))
-    ax = fig.add_subplot(1, 2, 1)
+    fig = plt.figure(figsize=(15.6, 5.0))
+    ax = fig.add_subplot(1, 3, 1)
     im = ax.imshow(cm, cmap="Blues")
     ax.set_xticks(range(len(classes)), [f"预测 {c}" for c in classes])
     ax.set_yticks(range(len(classes)), [f"实际 {c}" for c in classes])
@@ -153,14 +153,31 @@ def build_r08(labelled):
     ax.grid(False)
     fig.colorbar(im, ax=ax, shrink=0.7)
 
-    ax = fig.add_subplot(1, 2, 2)
+    ax = fig.add_subplot(1, 3, 2)
     ax.axis("off")
     lines = ["R08-b 置信度最高的误判例", ""]
     for r in ex_rows[:6]:
         lines.append(f"{r['sample_id']} {r['person_id']}")
-        lines.append(f"  标题：{r['title'][:34]}")
+        lines.append(f"  标题：{r['title'][:30]}")
         lines.append(f"  复标 {r['gold']} → 预测 {r['pred']}（{r['confidence']:.2f}）")
     ax.text(0.01, 0.98, "\n".join(lines), va="top", ha="left", fontsize=8.6)
+    ax3 = fig.add_subplot(1, 3, 3)
+    if year_rows:
+        years = [int(r["year"]) for r in year_rows]
+        bottoms = np.zeros(len(years))
+        for ci, cls in enumerate(CLASSES):
+            vals = np.array([r[f"{cls}_share"] for r in year_rows])
+            ax3.bar(years, vals, bottom=bottoms, color=PALETTE[ci * 2], label=cls, width=0.72)
+            bottoms += vals
+        ax3.set_ylabel("自动预测占比（%）")
+        ax3.set_title("R08-c 扩容标题的自动预测分布（按发布年）", fontsize=9)
+        ax3.set_xticks([y for y in years if y % 2 == 0 or y == years[-1]])
+        ax3.legend(frameon=False, fontsize=7.5, ncol=3, loc="lower center",
+                   bbox_to_anchor=(0.5, -0.22))
+        plt.setp(ax3.get_xticklabels(), fontsize=8)
+    else:
+        ax3.text(0.5, 0.5, "未生成扩容预测", ha="center")
+        ax3.axis("off")
     save_fig(fig, "R08")
 
     return {

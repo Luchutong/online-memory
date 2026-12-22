@@ -1,0 +1,11 @@
+﻿person_id,total,existing,bfs,search,unknown
+akira_toriyama,205,20,0,0,0
+billy_herrington,73,14,0,57,0
+bruce_lee,220,26,0,0,0
+coco_lee,202,37,0,0,0
+kobe,218,30,0,0,0
+michael_jackson,208,28,0,0,0
+mocha_official,100,20,0,75,0
+ng_man_tat,201,21,0,61,0
+qiao_renliang,203,40,0,0,0
+zhao_zhongxiang,188,28,0,100,0

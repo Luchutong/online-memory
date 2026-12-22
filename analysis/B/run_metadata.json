@@ -19,8 +19,13 @@
   "folds": 5,
   "near_dup_jaccard": 0.7
  },
+ "expansion": {
+  "videos": 1818,
+  "danmaku": 245357,
+  "people": 10
+ },
  "outputs": {
   "figures": 7,
-  "tables": 8
+  "tables": 11
  }
 }
