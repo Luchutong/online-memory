@@ -1,8 +1,8 @@
-figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
-S09,榜单归档有效日期日历,figures/S09.png,tables/S09.csv,,,,,
-S10,人物日表可用前史和随访长度,figures/S10.png,tables/S10.csv,,,,,
-R01,科比与张雪峰的绝对量和相对量曲线,figures/R01.png,tables/R01.csv,,,,,
-R02,回落阈值敏感性与删失标记,figures/R02.png,tables/R02.csv,,,,,
-R03,逐周轨迹聚类与簇内差异,figures/R03.png,tables/R03.csv,,,,,
-R04,周年与平移对照的逐年倍数,figures/R04.png,tables/R04.csv,,,,,
-R05,周年和安慰剂日期的差异,figures/R05.png,tables/R05.csv,,,,,
+﻿figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
+S09,榜单归档有效日期日历,figures/S09.png,tables/S09.csv,微博归档文件 2217 份；有效日 2183 天,2020-11-24 至 2026-12-19；日；parsed=reported 且 >0 记有效,微博有效归档 2020-11-24 至 2026-12-19；知乎最后有效日 2025-05-12，之后无归档，2020-01 微博无科比离世热搜记录,无归档日视为未观测，不按无人讨论处理；日历仅覆盖榜单归档，不含百科日表,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+S10,人物日表可用前史和随访长度,figures/S10.png,tables/S10.csv,筛选 109 人，入选 36 人（核心名单 16 人）,生前 −56..−8 共 49 天 + 随访 0..270 共 271 天；次/日（基线为日浏览中位数）,"109 名日期已核且有日表者中 36 人满足完整窗口且基线>0，其中 16 人来自核心名单；排除理由：{'生前基线窗口缺日；第0–270天随访未满或缺日': 61, '入选': 36, '第0–270天随访未满或缺日；基线中位数为0': 2, '生前基线窗口缺日': 5, '第0–270天随访未满或缺日': 5}",中文维基百科日表仅代表该站查阅，不含算法推荐平台；逝世早于 2015-07-01 者前史不足，逝世晚于 2026-03-23 者随访未满,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+R01,科比与张雪峰的绝对量和相对量曲线,figures/R01.png,tables/R01.csv,2 人 × 327 天（−56..270）,第 −56..270 天；七日移动中位数（次/日）与相对生前基线倍数,科比基线 568、末周 1190（2.10 倍）、回落日第 155 天；张雪峰基线 36、末周 147（4.08 倍）、270 天内未回落（右删失）,绝对量高不等于相对增幅高；基线受词条建条时间与历史知名度影响；末周为窗口截断值，非最终热度,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+R02,回落阈值敏感性与删失标记,figures/R02.png,tables/R02.csv,36 人 × 5 种设定（2x/3x/5x 与消息日 ±1 天）；底表 tables/decay_censoring.csv,第 0..270 天；回落日（天）；连续 14 天七日移动中位数 < 阈值×基线；右删失于 270 天,"2x 基准下事件 31 人、右删失 5 人；KM 中位回落 66.0 天，Weibull AFT 中位 55.36 天；log(生前基线) 时间比=0.6685 [0.5085,0.8788] (p=0.0039); 核心名单 时间比=5.2494 [1.8056,15.2614] (p=0.0023); 首周倍数 时间比=1.0195 [1.0018,1.0375] (p=0.0302)；核心/非核心 log-rank p=0.1353",回落仅指七日移动中位数低于阈值，不等于公众遗忘；3x/5x 与日期平移下部分边界人物窗口不完整；AFT 比例加速假设需结合 KM 曲线解读,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+R03,逐周轨迹聚类与簇内差异,figures/R03.png,tables/R03.csv,36 人 × 38 个完整周；底表 tables/cluster_labels.csv,第 0..265 天，每周 7 天；周均浏览量 / 生前基线（倍数，截尾 20 倍）,"K=5（seed=42，轮廓系数 0.2671，重采样 ARI 0.6013）；簇规模 {'簇1': 17, '簇2': 15, '簇3': 1, '簇4': 2, '簇5': 1}；簇形态 首周高脉冲后快速回落 / 多次间歇回峰 / 非典型小簇轨迹（保留） / 非典型小簇轨迹（保留） / 非典型小簇轨迹（保留）；非典型轨迹（离群或小簇）共 5 人并全部保留：鸟山明、李玟、ref030、ref045、张雪峰",当前 Python 3.13 缺 distutils，PySpark MLlib 无法导入，以 scikit-learn KMeans（k-means++、seed=42）等价复算；38 周固定长度截去第 266–270 天；高倍数首周截尾至 20 倍,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+R04,周年与平移对照的逐年倍数,figures/R04.png,tables/R04.csv,20 个周年窗口（5 人 × 2022–2025）；底表 tables/anniversary_windows.csv,周年前后各 1 天共 3 天 vs 整窗平移 ±28 天共 6 天；日均浏览倍数,张国荣四年 8.87/20.67/11.02/7.60 倍，金庸 1.43/0.96/0.92/0.72 倍；黄家驹、梅艳芳、邓丽君见底表；窗口内微博标题日数同步记录,周年分析允许纳入无生前基线对象；榜单缺档时跳过该窗口；单次标题上榜按日计，不能解释为独立发帖人数,python3 scripts/check.py --merge && python3 analysis/A/run_all.py
+R05,周年和安慰剂日期的差异,figures/R05.png,tables/R05.csv,20 个周年窗口 vs 160 个安慰剂窗口（距周年 ±60/120/180/240 天）,同为 3 天观察窗 + ±28 天 6 天对照；日均浏览倍数与倍数差,周年倍数与安慰剂倍数配对比较 Wilcoxon p=0.0001；逐人净效应见 R05.csv 与 anniversary_person_summary.csv；周年窗口榜单缺档 0 个,安慰剂日期为固定偏移，可能恰逢生日、重映或突发新闻；事件表仅覆盖部分人物，重映与突发新闻需结合微博标题逐年复核,python3 scripts/check.py --merge && python3 analysis/A/run_all.py

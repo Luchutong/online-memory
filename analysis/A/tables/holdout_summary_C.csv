@@ -1,0 +1,4 @@
+﻿model,holdout_n,MAE,train_median_baseline
+ridge,10,178.97,26.18
+random_forest,10,177.74,26.18
+train_median,10,575.79,26.18

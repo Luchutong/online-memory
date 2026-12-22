@@ -1,0 +1,6 @@
+﻿setting,multiplier,date_shift_days,sample_size,events,censored,event_rate,km_median_day
+2x,2.0,0,36,31,5,0.8611,66.0
+3x,3.0,0,36,35,1,0.9722,40.0
+5x,5.0,0,36,36,0,1.0,23.0
+2x_shift_m1,2.0,-1,36,29,7,0.8056,67.0
+2x_shift_p1,2.0,1,35,31,4,0.8857,67.0

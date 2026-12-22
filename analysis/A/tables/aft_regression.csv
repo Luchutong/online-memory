@@ -1,0 +1,6 @@
+﻿model,term,coef,time_ratio_exp_coef,ci_lower,ci_upper,p_value
+WeibullAFT,Intercept,4.6172,101.2086,36.3564,281.7438,0.0
+WeibullAFT,log_baseline,-0.4027,0.6685,0.5085,0.8788,0.0039
+WeibullAFT,core,1.6581,5.2494,1.8056,15.2614,0.0023
+WeibullAFT,first_week_ratio,0.0193,1.0195,1.0018,1.0375,0.0302
+WeibullAFT,rho_形状参数,0.2696,1.3095,0.9891,1.7337,0.0597

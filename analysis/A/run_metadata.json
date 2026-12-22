@@ -1,0 +1,39 @@
+{
+  "python": "3.13.14",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "scikit_learn": "1.10.0",
+  "lifelines": "0.30.3",
+  "seed": 42,
+  "command": "python3 scripts/check.py --merge && python3 analysis/A/run_all.py",
+  "handoff_C": {
+    "first_week_rows": 41,
+    "first_week_full_window": 36,
+    "holdout": {
+      "holdout_n": 10,
+      "eligible_n": 41,
+      "summary": [
+        {
+          "model": "ridge",
+          "holdout_n": 10,
+          "MAE": 178.97,
+          "train_median_baseline": 26.18
+        },
+        {
+          "model": "random_forest",
+          "holdout_n": 10,
+          "MAE": 177.74,
+          "train_median_baseline": 26.18
+        },
+        {
+          "model": "train_median",
+          "holdout_n": 10,
+          "MAE": 575.79,
+          "train_median_baseline": 26.18
+        }
+      ]
+    }
+  }
+}
