@@ -54,11 +54,12 @@ python3 -m unittest discover -s tests
 - 扩容标题的类别为模型自动预测，非人工标注，只用于分布对照；致敬类精标仅 31 条，单类召回 0.42。
 - 抽检只覆盖 80 条标题与 4 个探针，未做全量人工去噪；“存疑”条目按要求保留并标注。
 - 跨标注者 κ 仍待 C 回填 `blind_for_C.csv`；身份线索只判标题表层，未核画面与配音。
+- **弹幕词表边界**：符号词固定为牢大/曼巴/孩子/冰红茶，身份词为科比/24/青春/RIP 等；**刻意不加入“直升机”等事故细节词**——一是复述事故细节会造成二次伤害并触碰平台社区规范，二是该词在弹幕中同时被悼念与嘲弄使用，无法区分语义，加入会系统性高估玩梗比例。因此词表结果应读作下限估计。
 
 ## 五、进阶拓展（Round-2）进度
 
 - 任务一（扩容 + 实时弹幕 XML）已完成并入库：1,818 条视频、245,357 条弹幕。
-- 任务二（跨年历史弹幕快照，Protobuf）已选定 4 条目标视频与 16 个快照日（`docs/expansion_tasks/history_targets_B.csv`），**待本人 B 站登录态 `BILI_SESSDATA` 在本地终端静默导入后执行**，预计产出 `data/clean/bilibili_history_danmaku_B.csv.gz` 与 `bilibili_history_coverage_B.csv`。
+- 任务二（跨年历史弹幕快照，Protobuf）目标为科比央视新闻缅怀报道（160.1 万播放）、比利逝世报道、李玟《刀马旦》、墨茶事件报道，共 16 个快照日（`docs/expansion_tasks/history_targets_B.csv`）；**待本人在终端静默导入 `BILI_SESSDATA` 后执行**，产出 `data/clean/bilibili_history_danmaku_B.csv.gz` 与 `bilibili_history_coverage_B.csv`。
 - 任务三（巨量算数抖音人群画像）已生成 10 行骨架 `data/clean/douyin_oceanengine_profile_B.csv`，**待本人手机号登录巨量算数后回填**；官方未收录者保持数值列留空并在 `notes` 注明。
 
 ## 交接
