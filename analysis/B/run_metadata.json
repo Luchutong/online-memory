@@ -1,0 +1,26 @@
+{
+ "python": "3.14.10",
+ "numpy": "2.5.5",
+ "scikit-learn": "1.10.0",
+ "matplotlib": "3.11.2",
+ "seed": 42,
+ "pandas": "3.1.2",
+ "scipy": "1.18.1",
+ "sampling": {
+  "seed": 42,
+  "kobe": 30,
+  "billy": 30,
+  "zhao": 30,
+  "ng": 30,
+  "knowledge_reuse": 30,
+  "tribute_supplement": 20
+ },
+ "cv": {
+  "folds": 5,
+  "near_dup_jaccard": 0.7
+ },
+ "outputs": {
+  "figures": 7,
+  "tables": 8
+ }
+}
