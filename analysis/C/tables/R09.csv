@@ -1,0 +1,7 @@
+﻿split,model,n,unit,window,MAE,MedAE,max_error,largest_error_id
+holdout,ridge,10,次/日,31..90,178.9744,103.5579,502.726138,kobe
+holdout,random_forest,10,次/日,31..90,177.5675,94.2153,889.381833,kobe
+holdout,train_median,10,次/日,31..90,575.793,130.21,1926.47,kobe
+train_loo,ridge,31,次/日,31..90,284.1945,64.4536,1634.352396,coco_lee
+train_loo,random_forest,31,次/日,31..90,251.4239,50.3893,1648.560233,coco_lee
+train_loo,train_median,31,次/日,31..90,434.9571,24.445,3303.62,alien_huang
