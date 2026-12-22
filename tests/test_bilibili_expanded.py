@@ -62,6 +62,10 @@ class TestBilibiliExpansionSpecs(unittest.TestCase):
             ("ng_man_tat", "达叔传奇装备回收一秒爆神装"),
             ("mocha_official", "春季显白墨茶色发色推荐"),
             ("li_yong", "歌手李咏琪新专辑发布会"),
+            ("li_yong", "李咏知+都暻秀 Small girl MV公开"),
+            ("li_yong", "【GNZ48】李咏薇生日公演"),
+            ("ref038", "《微机保护原理及算法仿真》（陈皓）第八章算法实现"),
+            ("stephen_hawking", "【4k/怪奇物语/高燃混剪】霍金斯小镇从来就不缺英雄！"),
         ]
         for pid, title in negatives:
             self.assertFalse(matches_person(pid, title), f"Expected rejection: {pid} <- {title}")
