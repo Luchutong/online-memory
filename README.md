@@ -4,6 +4,7 @@
 
 ## 核心入口
 
+- [科技报告提纲与摘要初稿](docs/report_outline.md) · [五个论点的描述统计复算](scripts/outline_stats.py)
 - [三平台多元采集方案与口径指南](docs/collection_guide.md) · [30 人八维核心研究名单](data/meta/focus_roster.csv)
 - [统一数据格式（三表规范与示例）](docs/schema.md) · [四人并行任务书](docs/tasks) · [提交目录](submissions)
 - [存量百科基线人物与日期校验（116 人）](data/meta/people.csv) · [存量基线数据](data/clean) · [来源与限制说明](data/README.md)
