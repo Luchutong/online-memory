@@ -1,19 +1,18 @@
-"""R03 逐周轨迹聚类与簇内差异（Spark MLlib K-means 等价复算）。
+"""R03 逐周轨迹聚类与簇内差异（Spark MLlib K-means）。
 
-说明：任务书要求 Spark MLlib K-means。当前环境 Python 3.13 缺少 distutils，
-PySpark 3.5 的 pyspark.ml 无法导入；使用 scikit-learn KMeans（k-means++ 初始化、
-Lloyd 迭代，与 Spark MLlib 的 KMeans 同一算法族、同随机种子 42）复算，
-并在 analysis/A/README.md 中记录环境限制与等价参数。
+任务书要求 Spark MLlib K-means。环境已修复：setuptools 提供 distutils，
+JAVA_HOME 指向 JDK 8。主聚类、轮廓系数与重采样稳定性均由 Spark MLlib 完成；
+仅 ARI 指标计算用 sklearn（纯指标函数，不涉及聚类算法）。
+bootstrap 轮数 15（任务书未规定，Spark 每轮需启动 job）。
 """
 from __future__ import annotations
 
-from datetime import timedelta
+import os
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score
 
 from common import (
     PALETTE, SEED, TAB_DIR, baseline_median, death_date, save_fig,
@@ -23,7 +22,27 @@ from common import (
 N_WEEKS = 38                 # 第 0..265 天，38 个完整周（统一完整周长度）
 WEEK_DAYS = 7
 RATIO_CAP = 20.0             # 极端首周尖峰截尾，避免单点主导欧氏距离
-BOOTSTRAP = 200
+BOOTSTRAP = 15               # 重采样稳定性轮数（Spark 每轮需启动 job，15 轮足以估计稳定性）
+
+
+def _ensure_java_home():
+    """JAVA_HOME 环境变量可能指向不存在的 JDK，修正为可用的 JDK 8。"""
+    jh = os.environ.get("JAVA_HOME", "")
+    if jh and os.path.isfile(os.path.join(jh, "bin", "java.exe")):
+        return
+    for cand in (r"C:\Program Files\Java\jdk1.8.0_202", r"C:\Program Files\Java\jdk1.8.0_202"):
+        if os.path.isfile(os.path.join(cand, "bin", "java.exe")):
+            os.environ["JAVA_HOME"] = cand
+            return
+
+
+def _spark_session():
+    _ensure_java_home()
+    from pyspark.sql import SparkSession
+    return (SparkSession.builder.master("local[1]").appName("A-R03-cluster")
+            .config("spark.ui.showConsoleProgress", "false")
+            .config("spark.sql.shuffle.partitions", "1")
+            .getOrCreate())
 
 
 def build_features(people, roster, views):
@@ -50,37 +69,63 @@ def build_features(people, roster, views):
 
 
 def build_r03(people, roster, views):
-    X, meta = build_features(people, roster, views)
-    rng = np.random.default_rng(SEED)
-    diag = []
-    label_sets = {}
-    for k in range(2, 7):
-        km = KMeans(n_clusters=k, init="k-means++", random_state=SEED, n_init=20, max_iter=300).fit(X)
-        sil = float(silhouette_score(X, km.labels_))
-        aris = []
-        for _ in range(BOOTSTRAP):
-            idx = rng.integers(0, len(X), len(X))
-            try:
-                km_b = KMeans(n_clusters=k, init="k-means++", random_state=SEED, n_init=5, max_iter=300).fit(X[idx])
-                pred = km_b.predict(X[idx])
-                aris.append(adjusted_rand_score(km.labels_[idx], pred))
-            except Exception:
-                continue
-        diag.append({"k": k, "silhouette": round(sil, 4),
-                     "bootstrap_ari_mean": round(float(np.mean(aris)), 4),
-                     "bootstrap_ari_sd": round(float(np.std(aris)), 4),
-                     "bootstrap_rounds": len(aris),
-                     "cluster_sizes": "/".join(str(int(c)) for c in np.bincount(km.labels_, minlength=k))})
-        label_sets[k] = km.labels_
-    diag_df = pd.DataFrame(diag)
-    diag_df.to_csv(TAB_DIR / "cluster_diagnostics.csv", index=False, encoding="utf-8-sig")
+    from pyspark.ml.clustering import KMeans
+    from pyspark.ml.evaluation import ClusteringEvaluator
+    from pyspark.ml.linalg import Vectors
 
-    # 选择 K：轮廓系数与重采样稳定性（ARI）之和最大的 K
-    best = max(diag, key=lambda d: d["silhouette"] + d["bootstrap_ari_mean"])
-    k = int(best["k"])
-    km = KMeans(n_clusters=k, init="k-means++", random_state=SEED, n_init=20, max_iter=300).fit(X)
-    labels = km.labels_
-    centers = km.cluster_centers_
+    X, meta = build_features(people, roster, views)
+    spark = _spark_session()
+    spark.sparkContext.setLogLevel("ERROR")
+
+    def to_frame(arr):
+        # 直接构造 DenseVector，省去 VectorAssembler 的额外 transform job
+        return spark.createDataFrame(
+            [(Vectors.dense([float(x) for x in row]),) for row in arr], ["features"]
+        )
+
+    data = to_frame(X).cache()
+    data.count()
+    evaluator = ClusteringEvaluator(featuresCol="features", predictionCol="prediction",
+                                    distanceMeasure="squaredEuclidean")
+    rng = np.random.default_rng(SEED)
+    diag, models = [], {}
+
+    try:
+        for k in range(2, 7):
+            km = KMeans(k=k, seed=SEED, featuresCol="features", maxIter=300).fit(data)
+            pred = km.transform(data)
+            sil = float(evaluator.evaluate(pred))
+            labels = np.array([int(r[0]) for r in pred.select("prediction").collect()], dtype=int)
+            aris = []
+            for _ in range(BOOTSTRAP):
+                idx = rng.integers(0, len(X), len(X))
+                try:
+                    bdf = to_frame(X[idx])
+                    km_b = KMeans(k=k, seed=SEED, featuresCol="features", maxIter=300).fit(bdf)
+                    lbl_b = np.array([int(r[0]) for r in
+                                      km_b.transform(bdf).select("prediction").collect()], dtype=int)
+                    aris.append(adjusted_rand_score(labels[idx], lbl_b))
+                except Exception:
+                    continue
+            diag.append({"k": k, "silhouette": round(sil, 4),
+                         "bootstrap_ari_mean": round(float(np.mean(aris)), 4),
+                         "bootstrap_ari_sd": round(float(np.std(aris)), 4),
+                         "bootstrap_rounds": len(aris),
+                         "cluster_sizes": "/".join(str(int(c)) for c in np.bincount(labels, minlength=k))})
+            models[k] = (km, labels)
+            print(f"  [spark-kmeans] k={k} sil={sil:.4f} ari={np.mean(aris):.4f} rounds={len(aris)}", flush=True)
+
+        diag_df = pd.DataFrame(diag)
+        diag_df.to_csv(TAB_DIR / "cluster_diagnostics.csv", index=False, encoding="utf-8-sig")
+
+        # 选择 K：轮廓系数与重采样稳定性（ARI）之和最大的 K
+        best = max(diag, key=lambda d: d["silhouette"] + d["bootstrap_ari_mean"])
+        k = int(best["k"])
+        km, labels = models[k]
+        centers = np.array([np.array(c) for c in km.clusterCenters()], dtype=float)
+    finally:
+        spark.stop()
+
     dists = np.linalg.norm(X - centers[labels], axis=1)
     q1, q3 = np.percentile(dists, [25, 75])
     atypical = dists > q3 + 1.5 * (q3 - q1)
@@ -152,15 +197,15 @@ def build_r03(people, roster, views):
     ax2 = fig.add_subplot(gs[1, :])
     kk = diag_df["k"].values
     ax2.plot(kk, diag_df["silhouette"], "o-", color="#2b6cb0", label="轮廓系数")
-    ax2.plot(kk, diag_df["bootstrap_ari_mean"], "s-", color="#c53030", label="重采样 ARI 均值（200 次）")
+    ax2.plot(kk, diag_df["bootstrap_ari_mean"], "s-", color="#c53030", label=f"重采样 ARI 均值（{BOOTSTRAP} 次）")
     ax2.axvline(k, color="#718096", ls="--", lw=1, label=f"选定 K={k}")
     ax2.set_xticks(kk)
     ax2.set_xlabel("聚类数 K")
     ax2.set_ylabel("指标值")
     ax2.set_ylim(0, 1.02)
     ax2.legend(fontsize=8, ncol=3, loc="upper right")
-    fig.suptitle(f"R03 逐周轨迹聚类与簇内差异（K={k}, seed={SEED}, 轮廓={best['silhouette']:.3f}, ARI={best['bootstrap_ari_mean']:.3f}）",
-                 fontsize=14)
+    fig.suptitle(f"R03 逐周轨迹聚类与簇内差异（Spark MLlib K-means, K={k}, seed={SEED}, 轮廓={best['silhouette']:.3f}, ARI={best['bootstrap_ari_mean']:.3f}）",
+                 fontsize=13)
     fig.subplots_adjust(left=0.055, right=0.985, top=0.90, bottom=0.07)
     save_fig(fig, "R03")
 

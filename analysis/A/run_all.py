@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
 import sys
 from pathlib import Path
@@ -24,14 +25,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import A_DIR, SEED, load_inputs, write_csv
 from coverage_plots import build_s09, build_s10
 from decay_analysis import build_decay_and_aft, build_r01
-from cluster_analysis import build_r03
+from cluster_analysis import build_r03, _ensure_java_home
 from anniversary_analysis import build_anniversary
 from handoff_c import build_first_week_handoff, rerun_holdout_c
 
 REPRO = "python3 scripts/check.py --merge && python3 analysis/A/run_all.py"
 
 
+def _pyspark_version():
+    try:
+        import pyspark
+        return pyspark.__version__
+    except Exception:
+        return "unavailable"
+
+
 def main():
+    _ensure_java_home()
     people, roster, views, headlines, events, archive_valid = load_inputs()
     s09 = build_s09(archive_valid)
     s10 = build_s10(people, roster, views)
@@ -94,7 +104,7 @@ def main():
             "sample_size": f"{r03['n']} 人 × 38 个完整周；底表 tables/cluster_labels.csv",
             "window_and_unit": "第 0..265 天，每周 7 天；周均浏览量 / 生前基线（倍数，截尾 20 倍）",
             "key_result": f"K={r03['k']}（seed={r03['seed']}，轮廓系数 {next(d['silhouette'] for d in r03['diag'] if d['k']==r03['k'])}，重采样 ARI {next(d['bootstrap_ari_mean'] for d in r03['diag'] if d['k']==r03['k'])}）；簇规模 {r03['sizes']}；簇形态 {' / '.join(r03['patterns'])}；非典型轨迹（离群或小簇）共 {len(r03['non_typical'])} 人并全部保留：{'、'.join(r03['non_typical'])}",
-            "limitations": "当前 Python 3.13 缺 distutils，PySpark MLlib 无法导入，以 scikit-learn KMeans（k-means++、seed=42）等价复算；38 周固定长度截去第 266–270 天；高倍数首周截尾至 20 倍",
+            "limitations": "Spark MLlib KMeans（k-means|| 初始化、seed=42、maxIter=300）；轮廓系数用 Spark ClusteringEvaluator(squaredEuclidean)，重采样 ARI 15 轮；38 周固定长度截去第 266–270 天；高倍数首周截尾至 20 倍",
             "reproduce_command": REPRO,
         },
         {
@@ -125,6 +135,7 @@ def main():
         "numpy": np.__version__, "pandas": pd.__version__, "scipy": scipy.__version__,
         "matplotlib": matplotlib.__version__, "scikit_learn": sklearn.__version__,
         "lifelines": lifelines.__version__, "seed": SEED,
+        "pyspark": _pyspark_version(), "java_home": os.environ.get("JAVA_HOME", ""),
         "command": REPRO,
         "handoff_C": {
             "first_week_rows": len(fw),

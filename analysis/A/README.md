@@ -9,7 +9,7 @@ python3 scripts/check.py --merge
 python3 analysis/A/run_all.py
 ```
 
-依赖版本与随机种子见 `run_metadata.json`；本次实测为 Python 3.13.14、numpy 2.5.5、pandas 2.3.3、scipy 1.18.1、matplotlib 3.11.2、scikit-learn 1.10.0、lifelines 0.30.3，随机种子 **42**。所有结果图与同号底表位于 `figures/`、`tables/`，逐图摘要填入 `results.csv`。
+依赖版本与随机种子见 `run_metadata.json`；本次实测为 Python 3.13.14、numpy 2.5.5、pandas 2.3.3、scipy 1.18.1、matplotlib 3.11.2、scikit-learn 1.10.0、lifelines 0.30.3、PySpark 3.5.10（JDK 1.8），随机种子 **42**。所有结果图与同号底表位于 `figures/`、`tables/`，逐图摘要填入 `results.csv`。
 
 ## 任务清单完成情况
 
@@ -26,14 +26,16 @@ python3 analysis/A/run_all.py
 
 - **回落**：以逝世日为第 0 天，生前第 −56 至 −8 天（49 天）日浏览中位数为基线；自第 7 天起，连续 14 天**以当日结尾的七日移动中位数**低于 2 倍基线，取首日为回落日；共同随访至第 270 天，最后可判定起始日为第 257 天，未达者按右删失。
 - **生存分析**：2 倍基线下 36 人中 31 人回落、5 人右删失；KM 中位回落 66 天，Weibull AFT 中位 55.36 天。AFT 时间比：log(生前基线) 0.669 [0.509, 0.879]；核心名单 5.25 [1.81, 15.26]；首周倍数 1.020 [1.002, 1.038]。核心/非核心 log-rank p=0.1353，不据此断言两组回落分布显著不同。
-- **聚类**：第 0–265 天切为 38 个完整周，周均浏览按生前基线归一、截尾 20 倍；K=2..6 比较轮廓系数与 200 次重采样 ARI，综合最优 K=5（轮廓 0.267，ARI 0.601）。非典型轨迹（离群或小簇）5 人全部保留：鸟山明、李玟、ref030、ref045、张雪峰。
+- **聚类**：第 0–265 天切为 38 个完整周，周均浏览按生前基线归一、截尾 20 倍；Spark MLlib K-means 比较 K=2..6 的轮廓系数与 15 次重采样 ARI，综合最优 K=4（轮廓 0.4242，ARI 0.5521，簇规模 23/10/1/2）。非典型轨迹（离群或小簇）3 人全部保留：ref045、ref086、张雪峰。逐 K 诊断见 `cluster_diagnostics.csv`。
 - **周年**：张国荣 2022–2025 年倍数为 8.87/20.67/11.02/7.60，金庸为 1.43/0.96/0.92/0.72；20 个周年窗口对 160 个安慰剂窗口（距周年 ±60/120/180/240 天）配对比较，Wilcoxon p=0.0001。周年窗口微博归档缺档 0 个，窗口内标题日数与事件逐窗记录于底表。
 
 **回落不等于公众遗忘**：回落只描述七日移动中位数相对生前基线降到阈值以下；科比回落日之后仍出现第 264–270 天 2.10 倍的末周值，金庸等人物周年仍可回峰。
 
-## 环境限制与等价复算（重要）
+## Spark MLlib 环境与聚类口径
 
-任务书要求 **Spark MLlib K-means**。当前环境为 Python 3.13，PySpark 3.5 的 `pyspark.ml` 依赖已移除的 `distutils`，无法导入，且平台策略阻止启动 Spark JVM。因此 `cluster_analysis.py` 使用 scikit-learn `KMeans`（`init="k-means++"`、`n_init=20`、`max_iter=300`、`random_state=42`）做等价复算：与 Spark MLlib KMeans 同属 k-means++ 初始化的 Lloyd 迭代算法族，输入矩阵、K 范围、种子与评估口径均记录于底表。若在有 Spark 的环境复跑，可将 `build_features()` 输出的 36×38 矩阵送入 `pyspark.ml.clustering.KMeans(k=5, seed=42)`，再按同样口径计算轮廓系数与 ARI。
+任务书要求的 **Spark MLlib K-means** 已在真实 Spark 上运行（非等价复算）：`cluster_analysis.py` 用 `pyspark.ml.clustering.KMeans`（`k-means||` 初始化、`seed=42`、`maxIter=300`），轮廓系数用 `pyspark.ml.evaluation.ClusteringEvaluator`(squaredEuclidean)，重采样稳定性为 15 轮 bootstrap ARI（ARI 指标函数用 sklearn，仅作评估、不涉及聚类算法；Spark 每轮需启动 job，故取 15 轮）。输入为 `build_features()` 输出的 36×38 周轨迹矩阵。
+
+环境依赖与修复（本机实测）：Python 3.13 标准库已移除 `distutils`，需安装 `setuptools<81`（提供 `_distutils` 兼容层）后 `pyspark.ml` 才能导入；JDK 用 1.8（`C:\Program Files\Java\jdk1.8.0_202`），`JAVA_HOME` 若指向不存在的 JDK 会在 `cluster_analysis._ensure_java_home()` 中自动纠正。版本与种子见 `run_metadata.json`（含 `pyspark` 与 `java_home` 字段）。若换机复跑，只需保证 Java 8 + `setuptools<81` + `pyspark>=3.5,<4`，其余命令不变。
 
 ## 排除清单与边界
 

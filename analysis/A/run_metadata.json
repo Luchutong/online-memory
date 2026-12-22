@@ -7,6 +7,8 @@
   "scikit_learn": "1.10.0",
   "lifelines": "0.30.3",
   "seed": 42,
+  "pyspark": "3.5.10",
+  "java_home": "C:/Program Files/Java/jdk1.8.0_202",
   "command": "python3 scripts/check.py --merge && python3 analysis/A/run_all.py",
   "handoff_C": {
     "first_week_rows": 41,
