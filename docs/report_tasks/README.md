@@ -4,10 +4,10 @@
 
 | 成员 | 任务书 | 负责方法 | 统计图 | 结果图 | 对应论点 |
 |---|---|---|---|---|---|
-| A · 1400524382 | [时间轨迹与周年检验](A.md) | Spark MLlib K-means、AFT 回归 | S09、S10 | R01–R05 | 一、二 |
-| B · zlham | [内容分类与数字纪念复标](B.md) | TF-IDF + 逻辑回归 | S02、S03、S06、S08 | R07、R08、R10 | 四、五 |
-| C · alanogino | [热度预测、跨来源比较与质检](C.md) | 岭回归、随机森林回归 | S01、S04、S05、S07 | R06、R09 | 一、三，协助四 |
-| D · Luchutong | [独立撰写、技术路线与定稿](D.md) | 统一解释五种方法及其局限 | 负责图注和引用 | 另绘 1 张技术路线图 | 一至五 |
+| A · 1400524382 [#6](https://github.com/Luchutong/online-memory/issues/6) | [时间轨迹与周年检验](A.md) | Spark MLlib K-means、AFT 回归 | S09、S10 | R01–R05 | 一、二 |
+| B · zlham [#7](https://github.com/Luchutong/online-memory/issues/7) | [内容分类与数字纪念复标](B.md) | TF-IDF + 逻辑回归 | S02、S03、S06、S08 | R07、R08、R10 | 四、五 |
+| C · alanogino [#8](https://github.com/Luchutong/online-memory/issues/8) | [热度预测、跨来源比较与质检](C.md) | 岭回归、随机森林回归 | S01、S04、S05、S07 | R06、R09 | 一、三，协助四 |
+| D · Luchutong [#9](https://github.com/Luchutong/online-memory/issues/9) | [独立撰写、技术路线与定稿](D.md) | 统一解释五种方法及其局限 | 负责图注和引用 | 另绘 1 张技术路线图 | 一至五 |
 
 ## 同时开工
 
