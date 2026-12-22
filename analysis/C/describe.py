@@ -209,5 +209,26 @@ def extended(roster):
                         median_views=(vals[len(vals) // 2] if vals else ''),
                         danmaku_sum=sum(int(r['danmaku']) for r in sub)))
     save('R06_video', r06)
+
+    # R06_longtail：张雪峰、陈皓、金庸、袁隆平四人的扩容视频发布年与弹幕发送年
+    import gzip
+    four = {'zhang_xuefeng': '张雪峰', 'ref038': '左耳朵耗子', 'jin_yong': '金庸', 'yuan_longping': '袁隆平'}
+    pub = defaultdict(Counter)
+    for r in kept:
+        if r['person_id'] in four:
+            pub[r['person_id']][r['publish_date'][:4]] += 1
+    dm = defaultdict(Counter)
+    with gzip.open(ROOT/'data/clean/bilibili_danmaku_C.csv.gz', 'rt', encoding='utf-8', newline='') as f:
+        import csv as _csv2
+        for r in _csv2.DictReader(f):
+            if r['person_id'] in four:
+                dm[r['person_id']][r['send_date'][:4]] += 1
+    years = sorted({y for c in list(pub.values())+list(dm.values()) for y in c})
+    longtail = []
+    for pid, name in four.items():
+        for y in years:
+            longtail.append(dict(person_id=pid, name_zh=name, year=y,
+                                 videos_published=pub[pid].get(y, 0), danmaku_sent=dm[pid].get(y, 0)))
+    save('R06_longtail', longtail)
     print('extended', dict(cnt), cov_rows[-1])
 
