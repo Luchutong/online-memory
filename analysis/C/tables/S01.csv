@@ -9,3 +9,6 @@ events,18,18,0,0,行,合并后全期
 bilibili_social,980,974,6,0,行,合并后全期
 weibo_social,527,525,2,0,行,合并后全期
 douyin_social,556,433,123,0,行,合并后全期
+bilibili_videos,5752,5750,0,2,条,A/B/C 三组合并，bvid 去重
+bilibili_danmaku_xml,759670,759670,0,0,条,450 个弹幕量最高视频 XML，已脱敏
+youth_hot_archive,1488,1488,0,0,行,"扫描 686,617 条热榜标题后命中的候选人"

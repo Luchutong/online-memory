@@ -2,13 +2,13 @@
   "data_base": "12f4d4a",
   "reference": "0406965",
   "seed": 42,
-  "python": "3.10.9",
+  "python": "3.13.14",
   "packages": {
     "numpy": "2.2.6",
     "scipy": "1.15.3",
     "scikit-learn": "1.6.1",
-    "joblib": "1.5.2",
-    "threadpoolctl": "3.6.0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
     "matplotlib": "3.10.9"
   },
   "font": "Microsoft YaHei",
@@ -28,6 +28,13 @@
     "scratch/social_accepted.csv": "c8b2c6c29f1a5261c9b257624c58088d2e12739e8c31ca6b6b4592251ce6b4db",
     "data/meta/people.csv": "dce847e15dd62aee793676c3226563e032d646a0b6437ead1dc4ab16fda2b275",
     "data/meta/focus_roster.csv": "1f2a6b6934e26f57028d4d93de26471b2fe2c9fbb7a48bbce2817e63dedd1cf8",
-    "data/meta/coverage.csv": "db8efeefba87eb277b681bb997544cf37c0628f51790a05438ca677ffe757480"
+    "data/meta/coverage.csv": "db8efeefba87eb277b681bb997544cf37c0628f51790a05438ca677ffe757480",
+    "data/clean/bilibili_videos_A.csv": "dedef9e080c647aee4451756f3ff6e48714b5e19be1d5d9ab00e51288d34bba0",
+    "data/clean/bilibili_videos_B.csv": "afa2fc774805b4d2237ba767a16c894860cb367f62374eb28fe5c66b7ad381b4",
+    "data/clean/bilibili_videos_C.csv": "f576cc41f5b848d60a022f17e2f8e82adede8254a74974a2ff5ad628815b886c",
+    "data/clean/bilibili_danmaku_summary_A.csv": "6292c2ab88e0ade5089f651636327fd7f859b9c930b5faa704a49af04c5a1944",
+    "data/clean/bilibili_danmaku_summary_B.csv": "b33637c1713e3f50e23de8a3e2182e91de7fe5ae3710ca421efaf9d9407f2050",
+    "data/clean/bilibili_danmaku_summary_C.csv": "9e955741e1ec304727500e018c931ff750458be3b1e4f1707decf53ff2b84bf5",
+    "data/clean/youth_hot_candidates.csv": "8efb53734bbf58c890b2718307b583373308f65dfc477ab1ffd4d57077249846"
   }
 }

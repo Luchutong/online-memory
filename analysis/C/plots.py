@@ -50,14 +50,14 @@ def bar(ax,y,values,color,limit):
 
 def render():
     raw = {r['source']:r for r in table('S01')}
-    fig = canvas('S01','各来源的入库与审核情况','按记录行计数，同一条自动候选与人工复核结果只计一次。右侧色条表示纳入比例。',7)
+    fig = canvas('S01','各来源的入库与审核情况','按记录行计数，同一条自动候选与人工复核结果只计一次。右侧色条表示纳入比例。',8.4)
     ax = fig.add_axes([.045,.13,.92,.68])
-    ax.set(xlim=(0,100),ylim=(10.6,-1.1))
+    ax.set(xlim=(0,100),ylim=(13.6,-1.1))
     ax.axis('off')
     for x,label in zip([0,32,45,55,65,82],['来源','总行数','已纳入','待核','排除','纳入率']):
         ax.text(x,-.65,label,ha='left' if not x else 'right',weight='bold')
-    keys = 'views views_desktop views_mobile-web views_mobile-app weibo_archive zhihu_archive events bilibili_social weibo_social douyin_social'.split()
-    for i,(key,label) in enumerate(zip(keys,['百科全端','百科桌面端','百科移动网页','百科移动应用','微博榜单','知乎榜单','事件记录','B 站内容','微博内容与话题','抖音内容与话题'])):
+    keys = 'views views_desktop views_mobile-web views_mobile-app weibo_archive zhihu_archive events bilibili_social weibo_social douyin_social bilibili_videos bilibili_danmaku_xml youth_hot_archive'.split()
+    for i,(key,label) in enumerate(zip(keys,['百科全端','百科桌面端','百科移动网页','百科移动应用','微博榜单','知乎榜单','事件记录','B 站内容','微博内容与话题','抖音内容与话题','B 站扩容视频','B 站脱敏弹幕','三平台热榜候选'])):
         r = raw[key]
         if i%2==0:
             ax.axhspan(i-.48,i+.48,color='#F0F5F8')
@@ -68,7 +68,7 @@ def render():
         ax.text(82,i,f'{rate:.1%}',ha='right',va='center')
         ax.barh(i,15,left=84,color='#DAE4EB',height=.33)
         ax.barh(i,15*rate,left=84,color=green,height=.33)
-    finish(fig,'S01','百科分端与全端有重叠，不累加。三平台纳入 1,932 行，其中话题入口 589 行，单条内容 1,343 行。')
+    finish(fig,'S01','百科分端与全端有重叠，不累加。精标 1,932 行；扩容层：视频 5,750 条、弹幕 759,670 条、热榜候选 1,488 条。')
 
     fig = canvas('S04','作品发布日距人物逝世日有多久？','1,343 条单条内容中，1,057 条发布于逝世日之后。日期待核的作品单列。')
     ax = fig.add_axes([.18,.15,.76,.66])
@@ -116,12 +116,26 @@ def render():
     fig.text(.045,.115,'两年高考均于 6 月 7 日开考。2026 年 6 月 6 日团队代发祝福，次日上榜。',size=10)
     finish(fig,'R06','6 月归档命中数分别为 12 / 13,235 和 1 / 7,312。两年 6 月查阅量都低于当年 5 月，不能归因于高考。')
 
-    fig = canvas('R09','两种回归在留出人物上的平均误差接近','训练 31 人，固定留出 10 人。目标为逝世后第 31–90 天日均浏览量，误差越小越好。',5.3)
-    ax = fig.add_axes([.21,.235,.735,.515])
+    fig = canvas('R09','百科留出与 B 站大样本：两种口径的误差','左：百科 41 人，固定留出 10 人，目标为逝世后第 31–90 天日均浏览量。右：B 站 5,750 条视频按人物 5 折，目标 log1p(播放量)。',6.1)
+    ax = fig.add_axes([.10,.25,.34,.48])
     vals = [float(r['MAE']) for r in table('R09') if r['split']=='holdout']
-    bar(ax,range(3),vals,[blue,green,'#91A5B4'],max(vals)*1.2)
+    bar(ax,range(3),vals,[blue,green,'#91A5B4'],max(vals)*1.25)
     for t,v in zip(ax.texts,vals):
-        t.set_text(f'{v:.2f}')
-    ax.set_yticks(range(3),['岭回归','随机森林','训练集中位数'])
-    ax.set_xlabel('平均绝对误差（次 / 日）')
-    finish(fig,'R09','去掉金庸后，岭回归误差低于随机森林。逐人误差与敏感性结果见配套表。')
+        t.set_text(f'{v:.0f}')
+    ax.set_yticks(range(3),['岭回归','随机森林','中位数'])
+    ax.set_xlabel('MAE（次 / 日）')
+    ax2 = fig.add_axes([.60,.25,.36,.48])
+    import numpy as _np
+    vid = table('R09_video')
+    for spec,c,off,lab in [('post_only',blue,-.18,'仅发布时特征'),('with_video_age',green,.18,'加入已上线天数')]:
+        v = [float(next(r['MAE_log'] for r in vid if r['model']==m and r['spec']==spec))
+             for m in ('ridge','random_forest','train_median')]
+        bars = ax2.bar(_np.arange(3)+off, v, .33, color=c, label=lab)
+        ax2.bar_label(bars, labels=[f'{x:.2f}' for x in v], padding=2, fontsize=9)
+    ax2.set_xticks(range(3),['岭回归','随机森林','中位数'])
+    ax2.set_ylim(0,2.35)
+    ax2.set_axisbelow(True)
+    ax2.grid(axis='y',color='#E0E8ED')
+    ax2.set_xlabel('MAE（log1p 播放量）')
+    ax2.legend(frameon=False,ncol=2,loc='upper center',bbox_to_anchor=(.5,1.16),fontsize=9)
+    finish(fig,'R09','左图去掉金庸后两模型排序逆转。右图仅发布时特征时三法接近中位数；加入已上线天数后岭回归误差明显下降，说明累计播放量受视频年龄影响。')

@@ -1,7 +1,7 @@
 figure_id,title,figure_file,table_file,sample_size,window_and_unit,key_result,limitations,reproduce_command
-S01,各来源采集、待核与纳入数量,figures/S01.png,tables/S01.csv,10 个来源层,全期，记录行,社交 2063 行中纳入 1932 行，其中话题 589 行,全端与分端不可叠加,python scripts/check.py --merge && python analysis/C/run_all.py
-S04,作品相对逝世日的发布时间分布,figures/S04.png,tables/S04.csv,1343,相对逝世日期，发布条数,生前 225，当日 28，严格逝后 1057，日期待核 33,发布日不等于原录制日，时间段不等长,python scripts/check.py --merge && python analysis/C/run_all.py
-S05,各平台互动字段缺测率,figures/S05.png,tables/S05.csv,540,共同 8 人全期，字段空值占平台条数的百分比,B 站 171 条点赞全缺，微博 135 条中缺 8，抖音 234 条中缺 69,缺失不可当作零，未计算跨平台互动均值,python scripts/check.py --merge && python analysis/C/run_all.py
-S07,各人物逝后作品数量,figures/S07.png,tables/S07.csv,29 人，1057 条,严格逝后，条,共同 8 人合计 424 条，张雪峰 42 条中 18 条标为复用,抽样配额及覆盖平台不同，非热度排名,python scripts/check.py --merge && python analysis/C/run_all.py
-R06,张雪峰两年 5–7 月榜单与查阅量分面图,figures/R06.png,tables/R06.csv,6 个月，184 天,两年 5–7 月，每万条，次/日,6 月微博 9.07 降至 1.37，百科中位数 88 升至 537.5,两年 6 月均低于各自 5 月，不能据此归因于高考,python scripts/check.py --merge && python analysis/C/run_all.py
-R09,留出人物上的两种回归误差与基线,figures/R09.png,tables/R09.csv,训练 31 人，留出 10 人,第 31–90 天，MAE 次/日,岭回归 178.97，随机森林 177.57，训练集中位数 575.79,去掉金庸后两种回归的排序逆转，留出集小,python scripts/check.py --merge && python analysis/C/run_all.py
+S01,各来源采集、待核与纳入数量,figures/S01.png,tables/S01.csv,13 个来源层,全期，记录行,"精标社交 2063 行中纳入 1932 行；扩容视频 5750 条、脱敏弹幕 759,670 条、热榜候选 1488 条",全端与分端不可叠加；扩容层与精标层口径不同,python scripts/check.py --merge && python analysis/C/run_all.py
+S04,作品相对逝世日的发布时间分布,figures/S04.png,tables/S04.csv,1343 条精标 + 5750 条扩容视频,相对逝世日期，发布条数,精标生前 225，严格逝后 1057；扩容视频生前 893，严格逝后 4653，日期待核 100,发布日不等于原录制日，时间段不等长,python scripts/check.py --merge && python analysis/C/run_all.py
+S05,各平台互动字段缺测率,figures/S05.png,tables/S05.csv,540 条精标 + 450 个弹幕 XML,共同 8 人字段缺测率；弹幕 XML 覆盖与截断,B 站 171 条点赞全缺；450 个 XML 全部成功，实取/平台报告 13.79%,缺失不可当作零；XML 仅返回近端弹幕，截断明显,python scripts/check.py --merge && python analysis/C/run_all.py
+S07,各人物逝后作品数量,figures/S07.png,tables/S07.csv,29 人 1057 条精标 + 30 人 5750 条扩容视频,严格逝后，条,共同 8 人合计 424 条，张雪峰 42 条中 18 条标为复用；扩容视频逝后占比见底表,抽样配额及覆盖平台不同，非热度排名,python scripts/check.py --merge && python analysis/C/run_all.py
+R06,张雪峰两年 5–7 月榜单与查阅量分面图,figures/R06.png,tables/R06.csv,6 个月，184 天,两年 5–7 月，每万条，次/日,6 月微博 9.07 降至 1.37，百科中位数 88 升至 537.5；B 站同期月发布与播放见 R06_video.csv,两年 6 月均低于各自 5 月，不能据此归因于高考,python scripts/check.py --merge && python analysis/C/run_all.py
+R09,留出人物上的两种回归误差与基线,figures/R09.png,tables/R09.csv,百科 41 人留出 10 人；B 站 5750 条视频 30 人 5 折,第 31–90 天 MAE 次/日；log1p 播放量 MAE,百科：岭回归 178.97，随机森林 177.57，中位数 575.79；视频：仅发布时特征 1.86/1.92/1.84，加入上线天数 1.68/1.82/1.84,去掉金庸后两种回归的排序逆转；视频模型仅发布时特征时不优于中位数，累计播放量受视频年龄影响,python scripts/check.py --merge && python analysis/C/run_all.py

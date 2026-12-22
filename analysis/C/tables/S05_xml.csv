@@ -1,0 +1,5 @@
+﻿scope,persons,sampled,xml_ok,reported_sum,fetched_sum,xml_success_pct,fetched_over_reported_pct
+A,10,150,150,2634356,278218,100.0,10.56
+B,10,150,150,1019499,245357,100.0,24.07
+C,10,150,150,1854857,236095,100.0,12.73
+ALL,30,450,450,5508712,759670,100.0,13.79

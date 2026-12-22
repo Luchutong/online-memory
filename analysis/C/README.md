@@ -2,6 +2,52 @@
 
 对应 [任务 #8](https://github.com/Luchutong/online-memory/issues/8)。D 可先读 [六图结果表](results.csv)、[逐人留出结果](tables/holdout.csv) 和 [跨来源月表](tables/R06.csv)。分析使用 12f4d4a 的样本，核对时的 main 为 0406965，二者的 data、submissions 与 scripts/check.py 无差异。
 
+## 进阶一轮（Round-2，Issue #12）
+
+本轮在原有 41 人百科模型与精标 6 组图表之外，补齐了 B 站视频/弹幕大数据层与开源热榜归档，并把视频级模型接入 `R09`。数据入库在 `data/clean/`，分析在本目录，正文由 D 撰写。
+
+### C 组 10 人扩容与弹幕（`data/clean/`）
+
+- `bilibili_videos_C.csv`：**1,885 条**视频（张雪峰 206、邓稼先 216、高以翔 208、徐熙媛 204、琼瑶 203、霍金 203、金庸 201、袁隆平 201、李咏 167、左耳朵耗子 76）；均带 cid、发布日期、播放/点赞/评论/分享/投币/收藏/弹幕量与发现来源。`bilibili_expansion_log_C.csv` 记录每人 BFS 访问数、检索请求与最终去重数。
+- `bilibili_danmaku_C.csv.gz`：**236,095 条**脱敏弹幕（150 个 XML 全部成功，已剔除 `user_crc32`），覆盖表 `bilibili_danmaku_coverage_C.csv`、汇总 `bilibili_danmaku_summary_C.csv`，另有 4 份脱敏样本 `data/pilot/bilibili_danmaku_xml_sample/C_*.xml`。
+- **同名干扰清理**：规则补入 `李咏知/李咏薇/李咏志/李咏卟`（韩综与 GNZ48 同名）、`霍金斯`（怪奇物语地名）、`微机保护`（同名图书作者）等负向词后，从缓存重建全表，删去 31 条误命中（李咏 29、霍金 1、陈皓 1），李咏由 196 降至 167 条。`tables/QC_probes_C.csv` 五类探针命中均为 0；`tables/QC_sample_C.csv` 每人随机 8 条共 80 条抽检，全部保留。
+
+### 全库合并与视频级模型（`R09` 右面板）
+
+- 合并 `bilibili_videos_{A,B,C}.csv`：5,752 行，按 `bvid` 去重后 **5,750 条**、30 人。跨组重复 2 条（`BV1Rf4y167fL` 邓丽君/迈克尔·杰克逊；`BV1aY411o7q8` 李玟/高以翔），按“标题中姓名首次出现更靠前，并列按 A<B<C”归属，明细见 `tables/video_dedupe.csv`。
+- 特征只用发布时可得字段：时长对数、相对逝世日的发布间隔（年、是否生前、绝对间隔对数）、标题长度与是否含数字/问号/感叹号/书名括号/冒号、分区 one-hot（前 12 + 缺失单列，缺失占 25.9%）、人物维度 one-hot；岭回归再加入标题字符 1–2 gram TF-IDF。目标 `log1p(views)`，`GroupKFold(5)` 按 `person_id` 分组，标准化与向量化只在训练折拟合，随机种子 42。
+- 结果（`tables/R09_video.csv`，MAE 单位：次播放量 / log1p 播放量）：
+
+| 特征口径 | 模型 | MAE（次） | MedAE（次） | MAE_log |
+|---|---|---:|---:|---:|
+| 仅发布时特征 | 岭回归 | 350,068 | 80,533 | 1.856 |
+| 仅发布时特征 | 随机森林 | 341,721 | 69,892 | 1.920 |
+| 仅发布时特征 | 训练折中位数 | 347,788 | 64,943 | 1.839 |
+| 加入已上线天数 | 岭回归 | 339,928 | 73,498 | 1.678 |
+| 加入已上线天数 | 随机森林 | 339,461 | 73,590 | 1.818 |
+| 加入已上线天数 | 训练折中位数 | 347,788 | 64,943 | 1.839 |
+
+- 解读：**仅用发布时可得特征时，两种模型都不优于训练折中位数**（对数尺度 1.856/1.920 对 1.839）；原因是按人物分组留出后，模型无法知道一个陌生账号的基础体量，播放量跨人物差异远大于标题与分区差异。**加入“发布到采集日的天数”后，岭回归的对数误差降到 1.678**，随机森林降至 1.818，说明累计播放量很大程度上由曝光时长决定，不能直接当作固定未来窗口的热度。随机森林重要度前列为相对发布年数、时长对数、绝对间隔对数、标题长度（`tables/R09_video_importance.csv`）；岭回归幅度最大的词项多为人物名（如“赵忠祥”为负、“李小龙”为正，`tables/R09_video_terms.csv`），说明模型部分在记忆人物而非内容。残差最大的是黄家驹、坂本龙一、迈克尔·杰克逊的高播放现场视频，真实播放达千万级而预测仅数十万至数百万（`tables/R09_video_residuals.csv`）。逐条预测见 `tables/R09_video_predictions.csv`，逐折指标见 `tables/R09_video_folds.csv`。
+
+### 抖音/B 站/快手开源历史热榜
+
+- 本地克隆 `cxyfreedom/website-hot-hub` 并下载 `2023-2024.zip`、`2025.zip` 两个 Release（均在 gitignored 的 `data/raw/`，许可快照 `data/meta/website-hot-hub.LICENSE`），运行 `scripts/parse_youth_hot_archives.py`：共扫描 **686,617 条**标题、**3,316 个平台日**（2023-10-25 至 2026-12-22，count_mismatches=0），按 30 人规则命中 **1,488 条**候选（快手 856、B 站 320、抖音 312），全部人工核过后标 `accepted`。命中最多的是张雪峰 287、科比 223、徐熙媛 165、方大同 134、琼瑶 110；C 组 10 人中除左耳朵耗子、李咏外均有热榜命中，霍金、高以翔仅个位数。产出 `data/clean/youth_hot_candidates.csv` 与 `youth_hot_coverage.csv`。
+
+### 底表更新
+
+- `S01` 由 10 行扩到 13 行，新增 B 站扩容视频 5,752（纳入 5,750、排除 2）、B 站脱敏弹幕 759,670、三平台热榜候选 1,488。
+- `S04` 追加 `scope=expanded` 的发布日分布（5,750 条：生前 893、当日 98、严格逝后 4,653、日期待核 100）。
+- `S05_xml` 记录 450 个弹幕 XML 的覆盖与截断：全部成功，平台报告 5,508,712 条、实取 759,670 条，实取/报告 **13.79%**（A 10.56%、B 24.07%、C 12.73%），只对每人弹幕量最高的 15 条视频取样，不能外推全量。
+- `S07_video` 为 30 人扩容视频与弹幕体量底表；`R06_video` 为张雪峰 2025/2026 年 5–7 月扩容视频月表（2025-06 22 条、2026-06 11 条），与 `R06` 的微博/百科口径并列备查。
+- `R09` 改为双面板（百科留出 MAE 与 B 站 log1p 播放量 MAE），`results.csv` 同步更新。`run_metadata.json` 记录本次运行环境（Python 3.13.12，依赖版本同 requirements）。
+
+### 本轮局限
+
+- 视频扩容来自相关推荐 BFS 与站内检索，属定向滚雪球，非概率抽样；`tname` 缺失集中在校验阶段未返回分区的记录（25.9%），按单列处理而非丢弃。
+- 视频级 MAE（次）被少数千万级播放视频主导，结论应主要看对数尺度与中位数误差；加入上线天数后的改善来自“累计量”口径，不等于能预测固定窗口热度。
+- 热榜扫描以 `matches_person` 规则筛标题，无正文语境；高以翔、霍金等仅个位数命中的平台，不足以做趋势判断。
+- 仍需人工完成的入口：巨量算数抖音人群画像 C 组（`data/clean/douyin_oceanengine_profile_C.csv`）与天大图书馆电子资源核查（`data/meta/tju_library_check.md`）需本人登录。
+
 ## 复跑
 
 仓库根目录，Python 3.10，安装微软雅黑、Noto Sans CJK SC 或其他 plots.py 支持的中文字体。建议用独立虚拟环境。先运行合并，避免使用旧的 scratch 表。
@@ -13,6 +59,16 @@ python scripts/outline_stats.py
 python -m unittest discover -s tests
 python analysis/C/run_all.py
 python analysis/C/predict.py
+```
+
+进阶一轮（Round-2）复跑：
+
+```bash
+python3 scripts/expand_bilibili_videos.py --group C --target 200 --max-bfs-seeds 35
+python3 scripts/harvest_bilibili_danmaku.py --group C --per-person-top 15 --workers 1 --delay 1.0
+# 需先按 docs/expansion_tasks/C.md 在 data/raw/ 下准备 website-hot-hub 及其 releases 压缩包
+python3 scripts/parse_youth_hot_archives.py
+python3 analysis/C/run_all.py
 ```
 
 最后一条仅依赖 Python 标准库、model.json.gz 和 tables/holdout.csv，可单独验证 30 个预测值。模型文件包含标准化参数、岭系数、300 棵树的节点和训练集中位数。run_metadata.json 记录依赖版本、输入校验值和随机种子。复跑会更新 C 组的表和图，不修改原始标签。数值及人数断言针对本次冻结版本，更新样本时应同时复核图注与交接数字。

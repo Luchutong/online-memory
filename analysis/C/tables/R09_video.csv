@@ -1,0 +1,7 @@
+﻿spec,model,n,unit,window,MAE,MedAE,MAE_log,MedAE_log,max_error,largest_error_bvid
+post_only,ridge,5750,次（播放量）,全期视频，按人物 5 折,350068.4,80532.9,1.8564,1.4367,29738806.3,BV1Tq4y1778D
+post_only,random_forest,5750,次（播放量）,全期视频，按人物 5 折,341721.1,69892.4,1.9196,1.5023,27603692.6,BV1Tq4y1778D
+post_only,train_median,5750,次（播放量）,全期视频，按人物 5 折,347788.2,64943.0,1.8386,1.471,30265817.0,BV1Tq4y1778D
+with_video_age,ridge,5750,次（播放量）,全期视频，按人物 5 折,339927.7,73498.2,1.6782,1.3436,29148746.0,BV1Tq4y1778D
+with_video_age,random_forest,5750,次（播放量）,全期视频，按人物 5 折,339461.3,73588.6,1.8178,1.4573,27563799.6,BV1Tq4y1778D
+with_video_age,train_median,5750,次（播放量）,全期视频，按人物 5 折,347788.2,64943.0,1.8386,1.471,30265817.0,BV1Tq4y1778D
