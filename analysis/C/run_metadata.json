@@ -1,0 +1,33 @@
+{
+  "data_base": "12f4d4a",
+  "reference": "0406965",
+  "seed": 42,
+  "python": "3.10.9",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0",
+    "matplotlib": "3.10.9"
+  },
+  "font": "Microsoft YaHei",
+  "features": [
+    "baseline",
+    "pre_mean",
+    "pre_sd",
+    "pre_last14_mean",
+    "first_week_mean",
+    "first_week_max"
+  ],
+  "alpha": 10,
+  "n_estimators": 300,
+  "split": "sorted IDs, default_rng(42), first 10 holdout, remaining 31 train with LOO",
+  "sha256": {
+    "scratch/accepted.csv": "c40fb21d6382a5726eebfa50d1895d8eefaa2badf34bfe590fa936b3c3071102",
+    "scratch/social_accepted.csv": "c8b2c6c29f1a5261c9b257624c58088d2e12739e8c31ca6b6b4592251ce6b4db",
+    "data/meta/people.csv": "dce847e15dd62aee793676c3226563e032d646a0b6437ead1dc4ab16fda2b275",
+    "data/meta/focus_roster.csv": "1f2a6b6934e26f57028d4d93de26471b2fe2c9fbb7a48bbce2817e63dedd1cf8",
+    "data/meta/coverage.csv": "db8efeefba87eb277b681bb997544cf37c0628f51790a05438ca677ffe757480"
+  }
+}
