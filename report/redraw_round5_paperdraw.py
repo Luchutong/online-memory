@@ -34,9 +34,9 @@ matplotlib.rcParams.update({
 })
 
 def finish(ax, title, subtitle=None):
-    ax.set_title(title, loc='left', color=PETROL, pad=12)
+    ax.set_title(title, loc='left', color=PETROL, pad=6)
     if subtitle:
-        ax.text(0, 1.02, subtitle, transform=ax.transAxes, color=SLATE, fontsize=8.5, va='bottom')
+        ax.text(0, 1.115, subtitle, transform=ax.transAxes, color=SLATE, fontsize=8.5, va='bottom')
     ax.grid(axis='y', color=GRID, linewidth=.55, alpha=.75)
     ax.set_axisbelow(True)
     for s in ['top','right']:
@@ -47,6 +47,7 @@ def finish(ax, title, subtitle=None):
 def save(fig, name):
     fig.tight_layout()
     fig.savefig(OUT/name, bbox_inches='tight')
+    fig.savefig(OUT/name.replace('.pdf', '.png'), bbox_inches='tight', dpi=180)
     plt.close(fig)
 
 # 1 Kobe timeline
@@ -144,25 +145,36 @@ with open(ROOT.parent/'analysis/round5/m3_dynamic.csv',encoding='utf-8-sig') as 
     for r in csv.DictReader(f):
         if r['history_only']=='0' and r['person'] in ('kobe','zhang_xuefeng') and int(r['topic']) in (3,4,5,7,11,12,17):
             rows.append(r)
-# aggregate selected themes by person and period
-periods=sorted(set((r['person'],r['period']) for r in rows), key=lambda z:(z[0],int(z[1])))
-fig,axs=plt.subplots(1,2,figsize=(9,4.2),sharey=False)
+fig,axs=plt.subplots(1,2,figsize=(9.4,4.8),sharey=False)
+legend_handles=[]; legend_labels=[]
 for ax,person,title in zip(axs,['kobe','zhang_xuefeng'],['科比：送别/称谓/笑点主题','张雪峰：送别/争议/笑点主题']):
-    ps=sorted(set(int(r['period']) for r in rows if r['person']==person))
+    raw_ps=sorted(set(r['period'] for r in rows if r['person']==person), key=lambda z:int(z))
+    if person=='zhang_xuefeng':
+        labels_ps=[p[-2:] for p in raw_ps]
+    else:
+        labels_ps=raw_ps
     topics=[3,4,5,7,11,12,17]
-    # only top three selected by total
     totals={t:sum(int(r['events']) for r in rows if r['person']==person and int(r['topic'])==t) for t in topics}
     top=sorted(topics,key=lambda t:totals[t],reverse=True)[:3]
-    bottom=[0]*len(ps); colors=[PETROL,RUST,OCHRE]
+    bottom=[0]*len(raw_ps); colors=[PETROL,RUST,OCHRE]
     for t,c in zip(top,colors):
-        vals=[next((int(r['events']) for r in rows if r['person']==person and int(r['period'])==p and int(r['topic'])==t),0) for p in ps]
-        ax.bar([str(p) for p in ps],vals,bottom=bottom,label=f'主题 {t}',color=c)
+        vals=[next((int(r['events']) for r in rows if r['person']==person and r['period']==p and int(r['topic'])==t),0) for p in raw_ps]
+        bars=ax.bar(range(len(raw_ps)),vals,bottom=bottom,label=f'主题 {t}',color=c)
+        if person=='kobe' or not legend_handles:
+            legend_handles.append(bars[0]); legend_labels.append(f'主题 {t}')
         bottom=[a+b for a,b in zip(bottom,vals)]
-    ax.set_title(title,loc='left',color=PETROL,fontsize=11); ax.set_xlabel('发送年'); ax.set_ylabel('事件数'); ax.grid(axis='y',color=GRID,linewidth=.5); ax.legend(frameon=False,fontsize=7,loc='upper right')
+    ax.set_title(title,loc='left',color=PETROL,fontsize=11,pad=16)
+    ax.set_xlabel('发送年' if person=='kobe' else '发送月')
+    ax.set_ylabel('事件数'); ax.set_xticks(range(len(raw_ps))); ax.set_xticklabels(labels_ps)
+    ax.grid(axis='y',color=GRID,linewidth=.5); ax.set_axisbelow(True)
     for s in ['top','right']: ax.spines[s].set_visible(False)
     ax.tick_params(length=0)
-fig.suptitle('BGE-M3 主题动态：把“主题”当作结构线索而非心理标签',x=.03,ha='left',color=PETROL,fontsize=13,fontweight='bold')
-fig.text(.03,.91,'仅绘制本轮聚类中与送别、称谓、笑点和争议词项相关的前三个主题；主题编号在不同运行中不具固定语义。',color=SLATE,fontsize=8.5)
-fig.tight_layout(rect=[0,.02,1,.88]); fig.savefig(OUT/'fig_topic_dynamic.pdf',bbox_inches='tight'); plt.close(fig)
+fig.suptitle('BGE-M3 主题动态：把“主题”当作结构线索而非心理标签',x=.03,ha='left',color=PETROL,fontsize=13,fontweight='bold',y=.985)
+fig.text(.03,.935,'仅绘制本轮聚类中与送别、称谓、笑点和争议词项相关的前三个主题；主题编号在不同运行中不具固定语义。',color=SLATE,fontsize=8.5)
+fig.legend(legend_handles,legend_labels,loc='lower center',ncol=3,frameon=False,fontsize=8,bbox_to_anchor=(.5,.005))
+fig.tight_layout(rect=[0,.10,1,.89])
+fig.savefig(OUT/'fig_topic_dynamic.pdf',bbox_inches='tight')
+fig.savefig(OUT/'fig_topic_dynamic.png',bbox_inches='tight',dpi=180)
+plt.close(fig)
 
 print('generated', len(list(OUT.glob('*.pdf'))), 'figures in', OUT)
