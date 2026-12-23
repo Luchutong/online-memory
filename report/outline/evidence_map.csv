@@ -1,0 +1,12 @@
+claim,chapter,evidence_file,measure,writing_boundary
+科比事故细节早于牢大,kobe_timeline,analysis/round4/kobe.csv;analysis/round5/template_all.csv,2022年出现扣1复活直升机,不能写成全网首次
+张雪峰存在作品场景分化,scene_split,analysis/round5/work_candidates.csv,旧课3/1105对比争议作品365/1200,模型候选数不等于真实比例
+跑不过我呈现集中复读,template_repetition,analysis/round5/network.csv,64条18种文本8部作品,发送数不等于人数
+八格梗呈现改写传播,template_rewrite,analysis/round5/network.csv;analysis/round5/neighbours.csv,12条12种文本3部作品,不能证明直接回复链
+固定作品中的致意词下降,period_change,analysis/round4/zhang_standardized.csv,固定权重30.39%降至18.17%,不能把下降完整解释为玩梗上升
+BGE-M3提升相似句检索,representation,analysis/round5/representations.csv;analysis/round5/neighbours.csv,改写检索和分类对照,簇与语义相似不等于立场相同
+跨人物迁移困难,transfer,analysis/round5/transfer.csv,张雪峰留出F1为0.105,只说明模型迁移失败
+RoBERTa场景输入产生捷径,model_error,analysis/round5/metrics.csv;analysis/round5/screening.csv,单句F1为0.627场景单种子为0,不能用场景模型统计玩梗比例
+Qwen能找出部分反讽,qwen_blind,analysis/round5/challenge_metrics.csv,明确笑话召回11/21,精确率仅0.216且样本有冻结规则
+Qwen受选项顺序影响,order_sensitivity,analysis/round5/order_check.csv,300条中78条改变五分类,不能把一次输出当稳定判决
+伦理边界需要场景判断,governance,analysis/round5/candidate_summary.csv;analysis/round5/work_candidates.csv,两模型共同命中极少且作品差异大,平台建议不等于现行规则
