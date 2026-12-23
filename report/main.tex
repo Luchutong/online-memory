@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{xurl}
+\usepackage{hyperref}
+\geometry{left=2.35cm,right=2.35cm,top=2.45cm,bottom=2.45cm,headheight=25pt}
+\setCJKmainfont[AutoFakeBold=2.2,AutoFakeSlant=0.2]{Noto Serif CJK SC}
+\setCJKsansfont[AutoFakeBold=2.2]{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\definecolor{PetrolDark}{RGB}{20,73,86}
+\definecolor{PetrolMid}{RGB}{33,106,123}
+\definecolor{PetrolPale}{RGB}{238,245,247}
+\definecolor{RustDark}{RGB}{142,49,34}
+\definecolor{RustPale}{RGB}{250,241,238}
+\definecolor{OchreDark}{RGB}{132,90,22}
+\definecolor{SlateInk}{RGB}{76,90,104}
+\definecolor{BandTint}{RGB}{247,249,251}
+\definecolor{RuleGray}{RGB}{214,222,230}
+\hypersetup{colorlinks=true,linkcolor=PetrolDark,urlcolor=PetrolDark,citecolor=PetrolDark,bookmarksnumbered=true}
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\linespread{1.34}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\chinese}[1]{\ifcase\value{#1} 零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\titleformat{\section}{\Large\bfseries\color{PetrolDark}}{第\chinese{section}章\quad}{0pt}{}[\vspace{2pt}{\color{RuleGray}\titlerule[0.85pt]}]
+\titleformat{\subsection}{\large\bfseries\color{PetrolDark}}{\thesubsection\quad}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{SlateInk}}{\thesubsubsection\quad}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{SlateInk}逝者形象的娱乐化消费及其伦理边界}
+\fancyhead[R]{\small\color{SlateInk}数字纪念与平台数据分析}
+\fancyfoot[C]{\small\color{SlateInk}第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\captionsetup{font={small},labelfont={bf,color=PetrolDark},labelsep=quad,skip=6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\theadrow}{\rowcolor{PetrolPale}}
+\newcommand{\tband}{\rowcolor{BandTint}}
+\newcommand{\tsumrow}{\rowcolor{RustPale}}
+\newenvironment{keybox}[1]{\par\vspace{6pt}\noindent\begin{tabular}{!{\color{PetrolDark}\vrule width 2.2pt}>{\columncolor{PetrolPale}}p{0.945\textwidth}}\vspace{2pt}{\bfseries\color{PetrolDark}#1}\par\vspace{2pt}}{\vspace{2pt}\end{tabular}\par\vspace{6pt}}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#2\textwidth]{figures_paperdraw/#1}\caption{#3}\label{fig:#1}\end{figure}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.1cm}
+{\large\color{SlateInk}课程科技报告\quad 数字纪念与平台数据分析\par}
+\vspace{0.65cm}
+{\color{PetrolDark}\rule{\textwidth}{1.8pt}\par}
+\vspace{1.0cm}
+{\Huge\bfseries\color{PetrolDark}从“老大走好”到“牢大一路走好”\par}
+\vspace{0.45cm}
+{\LARGE\bfseries\color{RustDark}逝者形象的娱乐化消费及其伦理边界\par}
+\vspace{0.8cm}
+{\color{RuleGray}\rule{0.76\textwidth}{0.8pt}\par}
+\vspace{1.25cm}
+\begin{tabular}{L{3.2cm}L{11.4cm}}
+\bfseries\color{PetrolDark}研究对象： & 中文互联网公开作品中的逝者弹幕、称谓梗、死亡细节与反梗话语 \\
+\bfseries\color{PetrolDark}主体数据： & 30 个人物标签，759,670 条采集池发送记录，51,111 行历史快照，合并后总发送次数 800,356 条 \\
+\bfseries\color{PetrolDark}重点案例： & 科比与张雪峰，配以袁隆平、坂本龙一、吴孟达、墨茶等对照 \\
+\bfseries\color{PetrolDark}分析链条： & TF--IDF、主题模型、句向量聚类、RoBERTa 分类、Qwen3--8B 受限判读、网络与置换检验 \\
+\bfseries\color{PetrolDark}图表体系： & 参照 PaperDraw 的矢量绘图风格，统一使用深青、铁锈红与暖赭色板 \\
+\bfseries\color{PetrolDark}版本日期： & 2026 年 12 月 23 日
+\end{tabular}
+\vfill
+{\color{PetrolDark}\rule{\textwidth}{1.2pt}\par}
+\vspace{0.35cm}
+{\small\color{SlateInk}报告只对公开作品中可见的表达负责。它记录的是语句、时间、场景与传播结构，不能替发言者宣布单一而稳定的真实动机。\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+一个人离世后，中文互联网会把他留在怎样的句子里？科比的“老大走好”与“牢大一路走好”只差一个字，却把悼念、熟人称谓、事故细节和玩笑语气叠在一起。张雪峰身后，同一批弹幕既有旧课下的“老师我还记得你”，也有“你跑不过我你信不信”“地狱一格顶八格，确实跑不过”。本报告把这些表达当作可观察的文化生产过程，追问一个逝者如何从被悼念逐渐进入可复用、可改写、可刷屏的娱乐符号。
+
+研究使用 30 个人物标签的 B 站公开作品与历史快照。当前采集池包含 759,670 条发送记录，历史快照原始 51,111 行，跨池按视频与弹幕标识合并后得到 800,356 次发送，处理后文本 541,526 种。重复留言被保留，只有同一 `(cid,dmid)` 在不同来源中重复出现时才去重。科比历史样本按发送年保留 789 条记录，张雪峰身后样本以 2026 年 3 月 25 日为起点，覆盖 10 个月的按月归档记录，重点比较旧课、争议讨论与地狱梗讨论作品。
+
+五个论点贯穿全文。第一，玩笑化可能从事故和死亡细节开始，绰号梗化随后显形，不能把“牢大”第一次出现在样本中当作全网起点。第二，同一逝者会形成多个表达房间，作品标题、受众和前情比人物标签本身更能解释差异。第三，梗传播同时有刷屏复读和低频改写，重复次数与文本变体回答的是两个问题。第四，悼念与娱乐化并没有整齐替换，二者会在同一条句子甚至同一部作品中并存。第五，模型可以帮我们找候选、画出结构，却不能独立决定哪句话越界。
+
+\textbf{关键词：}逝者形象；娱乐化消费；地狱梗；弹幕；平台文化；语境分类；伦理边界
+
+\newpage\tableofcontents\newpage\pagenumbering{arabic}
+\input{sections/ch1_intro}
+\input{sections/ch2_data}
+\input{sections/ch3_kobe}
+\input{sections/ch4_zhang}
+\input{sections/ch5_helljoke}
+\input{sections/ch6_contrast}
+\input{sections/ch7_models}
+\input{sections/ch8_ethics}
+\input{sections/ch9_conclusion}
+
+\clearpage
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{20}
+\bibitem{blei2003} Blei D M, Ng A Y, Jordan M I. Latent Dirichlet allocation[J]. Journal of Machine Learning Research, 2003, 3: 993--1022.
+\bibitem{grootendorst2022} Grootendorst M. BERTopic: Neural topic modeling with a class-based TF-IDF procedure[EB/OL]. arXiv:2203.05794, 2022.
+\bibitem{mikolov2013} Mikolov T, et al. Distributed representations of words and phrases and their compositionality[C]. NeurIPS, 2013.
+\bibitem{reimers2019} Reimers N, Gurevych I. Sentence-BERT: Sentence embeddings using Siamese BERT-networks[C]. EMNLP-IJCNLP, 2019.
+\bibitem{devlin2019} Devlin J, et al. BERT: Pre-training of deep bidirectional transformers for language understanding[C]. NAACL-HLT, 2019.
+\bibitem{boyd2012} boyd d, Crawford K. Critical questions for big data[J]. Information, Communication \& Society, 2012, 15(5): 662--679.
+\bibitem{gillespie2018} Gillespie T. Custodians of the Internet[M]. New Haven: Yale University Press, 2018.
+\bibitem{salganik2018} Salganik M J. Bit by Bit: Social Research in the Digital Age[M]. Princeton: Princeton University Press, 2018.
+\bibitem{krippendorff2018} Krippendorff K. Content Analysis: An Introduction to Its Methodology[M]. 4th ed. Thousand Oaks: Sage, 2018.
+\bibitem{cohen1960} Cohen J. A coefficient of agreement for nominal scales[J]. Educational and Psychological Measurement, 1960, 20(1): 37--46.
+\bibitem{paperdraw} xzx34. PaperDraw: A harness for drawing the figures and tables of research papers[EB/OL]. \url{https://github.com/xzx34/PaperDraw}.
+\bibitem{onlinememory} Luchutong, et al. online-memory: 中文互联网数字记忆与网络纪念研究数据仓库[EB/OL]. \url{https://github.com/Luchutong/online-memory}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{可复算清单}
+本报告主图由 \code{report/redraw_round5_paperdraw.py} 生成，输入来自 \code{analysis/round4} 与 \code{analysis/round5}。模型结果可从 \code{metrics.csv}、\code{challenge_metrics.csv}、\code{order_check.csv}、\code{candidate_summary.csv} 复核。完整数据处理说明见 \code{analysis/round5/README.md}。图表采用矢量 PDF，便于在课程展示中放大。
+\section{原句引用规则}
+正文保留了若干带有冒犯性的原句，只用于描述语境与传播机制。引用时保留作品标识和时间窗，不把一句话扩写成群体意见。涉及账号、联系方式和无关第三人信息的字段不进入报告。
+\end{document}
